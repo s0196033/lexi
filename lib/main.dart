@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'models/word_progress.dart';
+import 'services/progress_service.dart';
 
 void main() {
   runApp(const LexiCardsApp());
@@ -346,6 +348,42 @@ class StudyScreen extends StatefulWidget {
 }
 
 class _StudyScreenState extends State<StudyScreen> {
+  final ProgressService progressService = ProgressService();
+  Future<void> saveWordResult(Word word, bool isKnown) async {
+    final progressList = await progressService.loadProgress();
+
+    final existingIndex = progressList.indexWhere(
+          (progress) => progress.word == word.english,
+    );
+
+    WordProgress progress;
+
+    if (existingIndex != -1) {
+      progress = progressList[existingIndex];
+    } else {
+      progress = WordProgress(word: word.english);
+      progressList.add(progress);
+    }
+
+    if (isKnown) {
+      progress.repetitions++;
+      progress.intervalDays = progress.repetitions == 1
+          ? 1
+          : progress.repetitions == 2
+          ? 3
+          : progress.intervalDays * 2;
+    } else {
+      progress.repetitions = 0;
+      progress.intervalDays = 0;
+    }
+
+    progress.lastReviewed = DateTime.now();
+    progress.nextReviewDate = DateTime.now().add(
+      Duration(days: progress.intervalDays),
+    );
+
+    await progressService.saveProgress(progressList);
+  }
   int currentCardIndex = 0;
   bool showTranslation = false;
   int knownWords = 0;
@@ -528,8 +566,14 @@ class _StudyScreenState extends State<StudyScreen> {
             children: [
               Expanded(
                 child: ElevatedButton(
-                  onPressed: () {
+                  onPressed: () async {
                     if (isStudyFinished) return;
+
+                    final currentWord = widget.studyWords[currentCardIndex];
+
+                    await saveWordResult(currentWord, true);
+
+                    if (!mounted) return;
 
                     setState(() {
                       knownWords++;
@@ -548,12 +592,18 @@ class _StudyScreenState extends State<StudyScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: ElevatedButton(
-                  onPressed: () {
+                  onPressed: () async {
                     if (isStudyFinished) return;
+
+                    final currentWord = widget.studyWords[currentCardIndex];
+
+                    await saveWordResult(currentWord, false);
+
+                    if (!mounted) return;
 
                     setState(() {
                       unknownWords++;
-                      difficultWords.add(widget.studyWords[currentCardIndex]);
+                      difficultWords.add(currentWord);
 
                       if (currentCardIndex < widget.studyWords.length - 1) {
                         currentCardIndex++;
