@@ -349,6 +349,10 @@ class StudyScreen extends StatefulWidget {
 
 class _StudyScreenState extends State<StudyScreen> {
   final ProgressService progressService = ProgressService();
+  List<WordProgress> savedProgress = [];
+  List<Word> availableStudyWords = [];
+  bool isLoadingProgress = true;
+
   Future<void> saveWordResult(Word word, bool isKnown) async {
     final progressList = await progressService.loadProgress();
 
@@ -384,6 +388,7 @@ class _StudyScreenState extends State<StudyScreen> {
 
     await progressService.saveProgress(progressList);
   }
+
   int currentCardIndex = 0;
   bool showTranslation = false;
   int knownWords = 0;
@@ -392,7 +397,70 @@ class _StudyScreenState extends State<StudyScreen> {
   List<Word> difficultWords = [];
 
   @override
+  void initState() {
+    super.initState();
+    loadSavedProgress();
+  }
+
+  Future<void> loadSavedProgress() async {
+    final progress = await progressService.loadProgress();
+
+    if (!mounted) return;
+
+    setState(() {
+      savedProgress = progress;
+
+      availableStudyWords = widget.studyWords
+          .where((word) => isWordDue(word))
+          .toList();
+
+      isLoadingProgress = false;
+    });
+  }
+
+  bool isWordDue(Word word) {
+    final progressIndex = savedProgress.indexWhere(
+          (progress) => progress.word == word.english,
+    );
+
+    // Если слово ещё не изучалось — оно доступно для обучения.
+    if (progressIndex == -1) {
+      return true;
+    }
+
+    final progress = savedProgress[progressIndex];
+
+    // Проверяем, наступила ли дата повторения.
+    return !progress.nextReviewDate.isAfter(DateTime.now());
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (isLoadingProgress) {
+      return const Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(),
+        ),
+      );
+    }
+
+    if (availableStudyWords.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('Учебные карточки'),
+        ),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'Пока нет слов для повторения. Возвращайтесь позже!',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 18),
+            ),
+          ),
+        ),
+      );
+    }
     if (isStudyFinished) {
       return Scaffold(
         appBar: AppBar(
@@ -444,6 +512,8 @@ class _StudyScreenState extends State<StudyScreen> {
               ElevatedButton(
                 onPressed: () {
                   setState(() {
+                    availableStudyWords = widget.studyWords;
+
                     currentCardIndex = 0;
                     knownWords = 0;
                     unknownWords = 0;
@@ -459,7 +529,7 @@ class _StudyScreenState extends State<StudyScreen> {
         ),
       );
     }
-    final word = widget.studyWords[currentCardIndex];
+    final word = availableStudyWords[currentCardIndex];
 
     return Padding(
       padding: const EdgeInsets.all(20),
@@ -478,7 +548,7 @@ class _StudyScreenState extends State<StudyScreen> {
                 ),
               ),
               Text(
-                '${currentCardIndex + 1}/${widget.studyWords.length}',
+                '${currentCardIndex + 1}/${availableStudyWords.length}',
                 style: const TextStyle(
                   fontSize: 16,
                   color: Color(0xFF806D5D),
@@ -569,7 +639,7 @@ class _StudyScreenState extends State<StudyScreen> {
                   onPressed: () async {
                     if (isStudyFinished) return;
 
-                    final currentWord = widget.studyWords[currentCardIndex];
+                    final currentWord = availableStudyWords[currentCardIndex];
 
                     await saveWordResult(currentWord, true);
 
@@ -578,7 +648,7 @@ class _StudyScreenState extends State<StudyScreen> {
                     setState(() {
                       knownWords++;
 
-                      if (currentCardIndex < widget.studyWords.length - 1) {
+                      if (currentCardIndex < availableStudyWords.length - 1) {
                         currentCardIndex++;
                         showTranslation = false;
                       } else {
@@ -595,7 +665,7 @@ class _StudyScreenState extends State<StudyScreen> {
                   onPressed: () async {
                     if (isStudyFinished) return;
 
-                    final currentWord = widget.studyWords[currentCardIndex];
+                    final currentWord = availableStudyWords[currentCardIndex];
 
                     await saveWordResult(currentWord, false);
 
@@ -605,7 +675,7 @@ class _StudyScreenState extends State<StudyScreen> {
                       unknownWords++;
                       difficultWords.add(currentWord);
 
-                      if (currentCardIndex < widget.studyWords.length - 1) {
+                      if (currentCardIndex < availableStudyWords.length - 1) {
                         currentCardIndex++;
                         showTranslation = false;
                       } else {
