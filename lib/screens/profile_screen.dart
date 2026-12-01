@@ -1,9 +1,39 @@
-
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  int dailyGoal = 10;
+
+  @override
+  void initState() {
+    super.initState();
+    loadDailyGoal();
+  }
+
+  Future<void> loadDailyGoal() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    setState(() {
+      dailyGoal = prefs.getInt('daily_goal') ?? 10;
+    });
+  }
+
+  Future<void> saveDailyGoal(int value) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    await prefs.setInt('daily_goal', value);
+
+    setState(() {
+      dailyGoal = value;
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -74,15 +104,47 @@ class ProfileScreen extends StatelessWidget {
           color: Colors.white,
           child: Column(
             children: [
+
               ListTile(
                 leading: const Icon(
                   Icons.flag_rounded,
                   color: Color(0xFFE99A56),
                 ),
                 title: const Text('Дневная цель'),
-                subtitle: const Text('10 новых слов в день'),
+                subtitle: Text('$dailyGoal новых слов в день'),
                 trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return AlertDialog(
+                        title: const Text('Дневная цель'),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text('Сколько новых слов вы хотите изучать в день?'),
+                            const SizedBox(height: 16),
+                            ...[5, 10, 15, 20, 30].map(
+                                  (goal) => RadioListTile<int>(
+                                title: Text('$goal слов'),
+                                value: goal,
+                                groupValue: dailyGoal,
+                                onChanged: (value) {
+                                  if (value != null) {
+                                    saveDailyGoal(value);
+                                    Navigator.pop(context);
+                                  }
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
+
               const Divider(height: 1),
               const ListTile(
                 leading: Icon(
