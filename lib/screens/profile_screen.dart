@@ -10,11 +10,13 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   int dailyGoal = 10;
+  String userName = 'Пользователь LexiCards';
 
   @override
   void initState() {
     super.initState();
     loadDailyGoal();
+    loadUserName();
   }
 
   Future<void> loadDailyGoal() async {
@@ -24,7 +26,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
       dailyGoal = prefs.getInt('daily_goal') ?? 10;
     });
   }
+  Future<void> loadUserName() async {
+    final prefs = await SharedPreferences.getInstance();
 
+    setState(() {
+      userName = prefs.getString('user_name') ?? 'Пользователь LexiCards';
+    });
+  }
+
+  Future<void> saveUserName(String value) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    await prefs.setString('user_name', value);
+
+    setState(() {
+      userName = value;
+    });
+  }
   Future<void> saveDailyGoal(int value) async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -34,6 +52,49 @@ class _ProfileScreenState extends State<ProfileScreen> {
       dailyGoal = value;
     });
   }
+
+  Future<void> editUserName() async {
+    final controller = TextEditingController(text: userName);
+
+    final newName = await showDialog<String>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Изменить имя'),
+          content: TextField(
+            controller: controller,
+            decoration: const InputDecoration(
+              labelText: 'Ваше имя',
+              hintText: 'Введите имя',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Отмена'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context, controller.text.trim());
+              },
+              child: const Text('Сохранить'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (newName != null && newName.isNotEmpty) {
+      await saveUserName(newName);
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.dispose();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -51,7 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(height: 24),
 
         // Аватар и имя пользователя
-        const Card(
+        Card(
           color: Colors.white,
           child: Padding(
             padding: EdgeInsets.all(20),
@@ -68,13 +129,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 SizedBox(height: 12),
                 Text(
-                  'Пользователь LexiCards',
-                  style: TextStyle(
+                  userName,
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF694832),
                   ),
                 ),
+                const SizedBox(height: 8),
+
+                TextButton.icon(
+                  onPressed: editUserName,
+                  icon: const Icon(
+                    Icons.edit_rounded,
+                    size: 18,
+                  ),
+                  label: const Text('Изменить имя'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFFE99A56),
+                  ),
+                ),
+
+                const SizedBox(height: 4),
                 SizedBox(height: 4),
                 Text(
                   'Продолжайте изучать английский!',
