@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'models/word_progress.dart';
 import 'services/progress_service.dart';
+import 'screens/statistics_screen.dart';
+import 'screens/profile_screen.dart';
 
 void main() {
   runApp(const LexiCardsApp());
@@ -86,6 +88,10 @@ class _MainScreenState extends State<MainScreen> {
           ? StudyScreen(
               studyWords: selectedStudyWords ?? words,
             )
+          : selectedIndex == 3
+          ? const StatisticsScreen()
+          : selectedIndex == 4
+          ? const ProfileScreen()
           : Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
