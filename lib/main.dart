@@ -253,6 +253,7 @@ const List<Word> words = [
   ),
 ];
 
+
 class DictionaryScreen extends StatefulWidget {
   const DictionaryScreen({super.key});
 
@@ -263,13 +264,44 @@ class DictionaryScreen extends StatefulWidget {
 class _DictionaryScreenState extends State<DictionaryScreen> {
   String searchQuery = '';
 
+  final TextEditingController searchController =
+  TextEditingController();
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
+  // Поиск по английскому слову и русскому переводу
+  List<Word> get foundWords {
+    final query = searchQuery.trim().toLowerCase();
+
+    if (query.isEmpty) {
+      return words;
+    }
+
+    return words.where((word) {
+      return word.english.toLowerCase().contains(query) ||
+          word.translation.toLowerCase().contains(query);
+    }).toList();
+  }
+
+  // Открытие подробной информации о слове
+  void openWordDetails(Word word) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return WordDetailsSheet(word: word);
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final List<Word> foundWords = words.where((word) {
-      return word.english.toLowerCase().contains(
-        searchQuery.toLowerCase(),
-      );
-    }).toList();
+    final results = foundWords;
 
     return Padding(
       padding: const EdgeInsets.all(20),
@@ -284,54 +316,177 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
               color: Color(0xFF694832),
             ),
           ),
-          const SizedBox(height: 16),
+
+          const SizedBox(height: 8),
+
+          const Text(
+            'Находите новые слова и изучайте их значение',
+            style: TextStyle(
+              fontSize: 14,
+              color: Color(0xFF806D5D),
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          // Поле поиска
           TextField(
+            controller: searchController,
             onChanged: (value) {
               setState(() {
                 searchQuery = value;
               });
             },
             decoration: InputDecoration(
-              hintText: 'Введите английское слово...',
-              prefixIcon: const Icon(Icons.search),
+              hintText: 'Английское слово или перевод...',
+              hintStyle: const TextStyle(
+                color: Color(0xFFB5A69A),
+                fontSize: 14,
+              ),
+              prefixIcon: const Icon(
+                Icons.search_rounded,
+                color: Color(0xFFE99A56),
+              ),
+              suffixIcon: searchQuery.isNotEmpty
+                  ? IconButton(
+                icon: const Icon(Icons.close_rounded),
+                onPressed: () {
+                  searchController.clear();
+                  setState(() {
+                    searchQuery = '';
+                  });
+                },
+              )
+                  : null,
               filled: true,
               fillColor: Colors.white,
+              contentPadding: const EdgeInsets.symmetric(
+                vertical: 16,
+                horizontal: 16,
+              ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide.none,
               ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: const BorderSide(
+                  color: Color(0xFFE99A56),
+                  width: 1.5,
+                ),
+              ),
             ),
           ),
+
           const SizedBox(height: 20),
+
+          // Количество найденных слов
+          Text(
+            searchQuery.isEmpty
+                ? 'Доступные слова (${results.length})'
+                : 'Результаты поиска (${results.length})',
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF694832),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          // Результаты поиска
           Expanded(
-            child: searchQuery.isEmpty
-                ? const Center(
-              child: Text('Начните вводить слово для поиска'),
+            child: results.isEmpty
+                ? Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.search_off_rounded,
+                    size: 60,
+                    color: Color(0xFFD8C5B3),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Слово не найдено',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF694832),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'Попробуйте изменить поисковый запрос',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Color(0xFF806D5D),
+                    ),
+                  ),
+                ],
+              ),
             )
-                : foundWords.isEmpty
-                ? const Center(
-              child: Text('Слово не найдено'),
-            )
-                : ListView.builder(
-              itemCount: foundWords.length,
+                : ListView.separated(
+              itemCount: results.length,
+              separatorBuilder: (context, index) {
+                return const SizedBox(height: 8);
+              },
               itemBuilder: (context, index) {
-                final word = foundWords[index];
+                final word = results[index];
 
                 return Card(
                   color: Colors.white,
+                  elevation: 1,
+                  margin: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     title: Text(
                       word.english,
                       style: const TextStyle(
+                        fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF694832),
                       ),
                     ),
-                    subtitle: Text(
-                      '${word.transcription}\n'
-                          '${word.translation}',
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 5),
+                      child: Column(
+                        crossAxisAlignment:
+                        CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            word.transcription,
+                            style: const TextStyle(
+                              color: Color(0xFF806D5D),
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            word.translation,
+                            style: const TextStyle(
+                              color: Color(0xFF694832),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    isThreeLine: true,
+                    trailing: const Icon(
+                      Icons.chevron_right_rounded,
+                      color: Color(0xFFE99A56),
+                    ),
+                    onTap: () {
+                      openWordDetails(word);
+                    },
                   ),
                 );
               },
@@ -342,6 +497,179 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     );
   }
 }
+
+// Экран с подробной информацией о слове
+class WordDetailsSheet extends StatelessWidget {
+  final Word word;
+
+  const WordDetailsSheet({
+    super.key,
+    required this.word,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: Color(0xFFFFF9F2),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(24),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Полоска в верхней части окна
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD8C5B3),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 28),
+
+              // Английское слово
+              Center(
+                child: Text(
+                  word.english,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF694832),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              // Транскрипция
+              Center(
+                child: Text(
+                  word.transcription,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    color: Color(0xFF806D5D),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 28),
+
+              // Перевод
+              const Text(
+                'Перевод',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF694832),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Text(
+                  word.translation,
+                  style: const TextStyle(
+                    fontSize: 19,
+                    color: Color(0xFFE99A56),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // Пример употребления
+              const Text(
+                'Пример употребления',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF694832),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      word.example,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: Color(0xFF694832),
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    Text(
+                      word.exampleTranslation,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Color(0xFF806D5D),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // Кнопка закрытия
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFE99A56),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: const Text(
+                    'Закрыть',
+                    style: TextStyle(fontSize: 16),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 
 class StudyScreen extends StatefulWidget {
   final List<Word> studyWords;
