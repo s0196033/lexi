@@ -7,6 +7,9 @@ import 'screens/statistics_screen.dart';
 import 'screens/profile_screen.dart';
 import 'models/learning_event.dart';
 import 'services/learning_history_service.dart';
+import 'models/dictionary_entry.dart';
+import 'services/dictionary_api_service.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 void main() {
   runApp(const LexiCardsApp());
@@ -264,6 +267,15 @@ class DictionaryScreen extends StatefulWidget {
 class _DictionaryScreenState extends State<DictionaryScreen> {
   String searchQuery = '';
 
+  // Данные, полученные из FreeDict
+  DictionaryEntry? onlineEntry;
+
+  // Состояние загрузки
+  bool isOnlineLoading = false;
+
+  // Сообщение об ошибке
+  String? onlineError;
+
   final TextEditingController searchController =
   TextEditingController();
 
@@ -297,6 +309,49 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
         return WordDetailsSheet(word: word);
       },
     );
+  }
+
+  // Открытие подробной информации из FreeDict
+  void openOnlineWordDetails(DictionaryEntry entry) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return OnlineWordDetailsSheet(entry: entry);
+      },
+    );
+  }
+
+  // Поиск слова через FreeDict
+  Future<void> searchOnline() async {
+    final query = searchQuery.trim();
+
+    if (query.isEmpty) return;
+
+    setState(() {
+      isOnlineLoading = true;
+      onlineEntry = null;
+      onlineError = null;
+    });
+
+    try {
+      final result = await DictionaryApiService.lookupWord(query);
+
+      if (!mounted) return;
+
+      setState(() {
+        onlineEntry = result;
+        isOnlineLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        onlineError = e.toString().replaceFirst('Exception: ', '');
+        isOnlineLoading = false;
+      });
+    }
   }
 
   @override
@@ -381,6 +436,129 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
               ),
             ),
           ),
+
+          const SizedBox(height: 12),
+
+          // Кнопка поиска через FreeDict
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: searchQuery.trim().isEmpty || isOnlineLoading
+                  ? null
+                  : searchOnline,
+              icon: isOnlineLoading
+                  ? const SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                ),
+              )
+                  : const Icon(Icons.language_rounded),
+              label: Text(
+                isOnlineLoading
+                    ? 'Ищем слово...'
+                    : 'Найти в онлайн-словаре',
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFE99A56),
+                foregroundColor: Colors.white,
+                disabledBackgroundColor: const Color(0xFFD8C5B3),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
+          ),
+
+          // Сообщение об ошибке онлайн-поиска
+          if (onlineError != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              onlineError!,
+              style: const TextStyle(
+                color: Colors.red,
+                fontSize: 13,
+              ),
+            ),
+          ],
+
+          // Результат онлайн-поиска
+          if (onlineEntry != null) ...[
+            const SizedBox(height: 12),
+            Card(
+              color: Colors.white,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () {
+                  openOnlineWordDetails(onlineEntry!);
+                },
+                child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      onlineEntry!.word,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF694832),
+                      ),
+                    ),
+                    if (onlineEntry!.pronunciation.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 5),
+                        child: Text(
+                          onlineEntry!.pronunciation,
+                          style: const TextStyle(
+                            color: Color(0xFF806D5D),
+                          ),
+                        ),
+                      ),
+                    if (onlineEntry!.cefrLevel.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          'Уровень: ${onlineEntry!.cefrLevel}',
+                          style: const TextStyle(
+                            color: Color(0xFFE99A56),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Перевод',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF694832),
+                      ),
+                    ),
+                    Text(
+                      onlineEntry!.translations.isEmpty
+                          ? 'Перевод не найден'
+                          : onlineEntry!.translations.join(', '),
+                      style: const TextStyle(
+                        color: Color(0xFF806D5D),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    if (onlineEntry!.attribution.isNotEmpty)
+                      Text(
+                        onlineEntry!.attribution,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFF806D5D),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          ],
 
           const SizedBox(height: 20),
 
@@ -493,6 +671,236 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// Подробная информация о слове из FreeDict
+class OnlineWordDetailsSheet extends StatelessWidget {
+  final DictionaryEntry entry;
+
+  final FlutterTts flutterTts = FlutterTts();
+
+  Future<void> speakWord(String word) async {
+    await flutterTts.setLanguage('en-US');
+    await flutterTts.setSpeechRate(0.45);
+    await flutterTts.setPitch(1.0);
+    await flutterTts.speak(word);
+  }
+
+  OnlineWordDetailsSheet({
+    super.key,
+    required this.entry,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: Color(0xFFFFF9F2),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(24),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD8C5B3),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 28),
+
+              Center(
+                child: Text(
+                  entry.word,
+                  style: const TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF694832),
+                  ),
+                ),
+              ),
+
+              if (entry.pronunciation.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Center(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        entry.pronunciation,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Color(0xFF806D5D),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          speakWord(entry.word);
+                        },
+                        icon: const Icon(
+                          Icons.volume_up_rounded,
+                          color: Color(0xFFE99A56),
+                        ),
+                        tooltip: 'Прослушать произношение',
+                      ),
+                    ],
+                  ),
+                  ),
+              ],
+
+              if (entry.cefrLevel.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Center(
+                  child: Text(
+                    'Уровень CEFR: ${entry.cefrLevel}',
+                    style: const TextStyle(
+                      color: Color(0xFFE99A56),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+
+              const SizedBox(height: 28),
+
+              const Text(
+                'Перевод',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF694832),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              _buildSection(
+                entry.translations.isEmpty
+                    ? 'Перевод не найден'
+                    : entry.translations.join(', '),
+              ),
+
+              const SizedBox(height: 24),
+
+              const Text(
+                'Значения слова',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF694832),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              if (entry.definitions.isEmpty)
+                _buildSection('Значения не найдены')
+              else
+                ...entry.definitions.map(
+                      (definition) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: _buildSection(
+                      [
+                        if (definition.partOfSpeech.isNotEmpty)
+                          definition.partOfSpeech,
+                        definition.meaning,
+                        if (definition.register.isNotEmpty)
+                          '(${definition.register})',
+                      ].join(' — '),
+                    ),
+                  ),
+                ),
+
+              const SizedBox(height: 24),
+
+              const Text(
+                'Примеры употребления',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF694832),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              if (entry.examples.isEmpty)
+                _buildSection('Примеры не найдены')
+              else
+                ...entry.examples.map(
+                      (example) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: _buildSection(example),
+                  ),
+                ),
+
+              const SizedBox(height: 20),
+
+              if (entry.attribution.isNotEmpty)
+                Center(
+                  child: Text(
+                    entry.attribution,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF806D5D),
+                    ),
+                  ),
+                ),
+
+              const SizedBox(height: 20),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFE99A56),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: const Text('Закрыть'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSection(String text) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 16,
+          color: Color(0xFF694832),
+        ),
       ),
     );
   }
