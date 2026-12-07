@@ -1,7 +1,11 @@
 
 import 'package:flutter/material.dart';
+
 import '../services/progress_service.dart';
+import '../services/learning_history_service.dart';
+
 import '../models/word_progress.dart';
+import '../models/learning_event.dart';
 
 class StatisticsScreen extends StatefulWidget {
   const StatisticsScreen({super.key});
@@ -12,8 +16,12 @@ class StatisticsScreen extends StatefulWidget {
 
 class _StatisticsScreenState extends State<StatisticsScreen> {
   final ProgressService progressService = ProgressService();
+  final LearningHistoryService historyService =
+  LearningHistoryService();
 
   List<WordProgress> progressList = [];
+  List<LearningEvent> historyList = [];
+
   bool isLoading = true;
 
   @override
@@ -24,19 +32,23 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
 
   Future<void> loadStatistics() async {
     final progress = await progressService.loadProgress();
+    final history = await historyService.loadEvents();
 
     if (!mounted) return;
 
     setState(() {
       progressList = progress;
+      historyList = history;
       isLoading = false;
     });
   }
 
+  // Количество слов, для которых сохранён прогресс
   int get studiedWords {
     return progressList.length;
   }
 
+  // Количество слов, ожидающих повторения
   int get wordsDue {
     final now = DateTime.now();
 
@@ -45,11 +57,27 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     }).length;
   }
 
+  // Сумма повторений в текущих сериях
   int get successfulRepetitions {
     return progressList.fold(
       0,
           (sum, progress) => sum + progress.repetitions,
     );
+  }
+
+  // Общее количество ответов
+  int get totalAnswers {
+    return historyList.length;
+  }
+
+  // Количество ответов "Знаю"
+  int get knownAnswers {
+    return historyList.where((event) => event.isKnown).length;
+  }
+
+  // Количество ответов "Не знаю"
+  int get unknownAnswers {
+    return historyList.where((event) => !event.isKnown).length;
   }
 
   Widget buildStatCard(
@@ -118,6 +146,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
             color: Color(0xFF694832),
           ),
         ),
+
         const SizedBox(height: 16),
 
         buildStatCard(
@@ -136,6 +165,37 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           'Успешные повторы в текущих сериях',
           successfulRepetitions,
           Icons.trending_up_rounded,
+        ),
+
+        const SizedBox(height: 20),
+
+        const Text(
+          'История обучения',
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF694832),
+          ),
+        ),
+
+        const SizedBox(height: 16),
+
+        buildStatCard(
+          'Всего ответов',
+          totalAnswers,
+          Icons.history_rounded,
+        ),
+
+        buildStatCard(
+          'Ответы «Знаю»',
+          knownAnswers,
+          Icons.check_circle_outline_rounded,
+        ),
+
+        buildStatCard(
+          'Ответы «Не знаю»',
+          unknownAnswers,
+          Icons.cancel_outlined,
         ),
       ],
     );

@@ -5,6 +5,8 @@ import 'models/word_progress.dart';
 import 'services/progress_service.dart';
 import 'screens/statistics_screen.dart';
 import 'screens/profile_screen.dart';
+import 'models/learning_event.dart';
+import 'services/learning_history_service.dart';
 
 void main() {
   runApp(const LexiCardsApp());
@@ -355,6 +357,8 @@ class StudyScreen extends StatefulWidget {
 
 class _StudyScreenState extends State<StudyScreen> {
   final ProgressService progressService = ProgressService();
+  final LearningHistoryService historyService =
+  LearningHistoryService();
   List<WordProgress> savedProgress = [];
   List<Word> availableStudyWords = [];
   bool isLoadingProgress = true;
@@ -393,6 +397,14 @@ class _StudyScreenState extends State<StudyScreen> {
     );
 
     await progressService.saveProgress(progressList);
+    // Сохраняем событие в истории обучения
+    await historyService.saveEvent(
+      LearningEvent(
+        word: word.english,
+        isKnown: isKnown,
+        reviewedAt: DateTime.now(),
+      ),
+    );
   }
 
   int currentCardIndex = 0;
