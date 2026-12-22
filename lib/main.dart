@@ -10,6 +10,9 @@ import 'services/learning_history_service.dart';
 import 'models/dictionary_entry.dart';
 import 'services/dictionary_api_service.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'models/user_deck.dart';
+import 'models/saved_deck_word.dart';
+import 'services/user_deck_service.dart';
 
 void main() {
   runApp(const LexiCardsApp());
@@ -909,8 +912,16 @@ class OnlineWordDetailsSheet extends StatelessWidget {
 // Экран с подробной информацией о слове
 class WordDetailsSheet extends StatelessWidget {
   final Word word;
+  final FlutterTts flutterTts = FlutterTts();
 
-  const WordDetailsSheet({
+  Future<void> speakWord(String word) async {
+    await flutterTts.setLanguage('en-US');
+    await flutterTts.setSpeechRate(0.45);
+    await flutterTts.setPitch(1.0);
+    await flutterTts.speak(word);
+  }
+
+  WordDetailsSheet({
     super.key,
     required this.word,
   });
@@ -962,12 +973,27 @@ class WordDetailsSheet extends StatelessWidget {
 
               // Транскрипция
               Center(
-                child: Text(
-                  word.transcription,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    color: Color(0xFF806D5D),
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      word.transcription,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        color: Color(0xFF806D5D),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        speakWord(word.english);
+                      },
+                      icon: const Icon(
+                        Icons.volume_up_rounded,
+                        color: Color(0xFFE99A56),
+                      ),
+                      tooltip: 'Прослушать произношение',
+                    ),
+                  ],
                 ),
               ),
 
@@ -1093,6 +1119,15 @@ class StudyScreen extends StatefulWidget {
 
 class _StudyScreenState extends State<StudyScreen> {
   final ProgressService progressService = ProgressService();
+  // Озвучивание английских слов
+  final FlutterTts flutterTts = FlutterTts();
+
+  Future<void> speakWord(String word) async {
+    await flutterTts.setLanguage('en-US');
+    await flutterTts.setSpeechRate(0.45);
+    await flutterTts.setPitch(1.0);
+    await flutterTts.speak(word);
+  }
   final LearningHistoryService historyService =
   LearningHistoryService();
   List<WordProgress> savedProgress = [];
@@ -1341,9 +1376,26 @@ class _StudyScreenState extends State<StudyScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    Text(
-                      word.transcription,
-                      style: const TextStyle(fontSize: 18),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          word.transcription,
+                          style: const TextStyle(fontSize: 18),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton(
+                          onPressed: () {
+                            speakWord(word.english);
+                          },
+                          icon: const Icon(
+                            Icons.volume_up_rounded,
+                            color: Color(0xFFE99A56),
+                            size: 26,
+                          ),
+                          tooltip: 'Прослушать произношение',
+                        ),
+                      ],
                     ),
                     if (showTranslation) ...[
                       const SizedBox(height: 20),
