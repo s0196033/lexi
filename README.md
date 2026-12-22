@@ -1,17 +1,68 @@
-# lexi_cards
 
-English vocabulary learning app
+# LexiCards
 
-## Getting Started
+## Описание проекта
 
-This project is a starting point for a Flutter application.
+LexiCards — мобильное приложение для изучения английского языка и расширения словарного запаса.
 
-A few resources to get you started if this is your first Flutter project:
+Приложение позволяет изучать английские слова с помощью словаря, тематических колод и интерактивных карточек, а также отслеживать учебный прогресс.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Основные возможности
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Просмотр английских слов, транскрипции и перевода.
+- Поиск слов в словаре.
+- Работа с тематическими колодами.
+- Изучение слов с помощью карточек.
+- Оценка знания слова с помощью кнопок «Знаю» и «Не знаю».
+- Просмотр статистики обучения.
+- Раздел профиля пользователя.
+
+## Используемые технологии
+
+- Flutter
+- Dart
+- Android SDK
+- JSON для хранения встроенных наборов слов.
+
+## Запуск проекта
+
+1. Установить Flutter SDK и Android Studio.
+2. Открыть проект в Android Studio.
+3. Выполнить команду:
+
+```bash
+flutter pub get
+```
+
+4. Проверить проект:
+
+```bash
+flutter analyze
+```
+
+5. Запустить приложение:
+
+```bash
+flutter run
+```
+
+## Сборка APK
+
+Для создания установочного APK выполнить:
+
+```bash
+flutter build apk --release
+```
+
+Готовый файл находится в:
+
+`build/app/outputs/flutter-apk/app-release.apk`
+
+## Документация
+
+Дополнительные сведения находятся в папке `docs`:
+
+- TESTING.md — тестирование приложения.
+- USER_GUIDE.md — инструкция пользователя.
+- ARCHITECTURE.md — описание структуры системы.
+
