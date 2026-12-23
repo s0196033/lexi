@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,6 +10,7 @@ import '../models/custom_word.dart';
 class CustomWordService {
   static const String _storageKey = 'custom_dictionary_words';
 
+  // Загрузить пользовательские слова.
   Future<List<CustomWord>> loadWords() async {
     final prefs = await SharedPreferences.getInstance();
     final data = prefs.getString(_storageKey);
@@ -21,15 +23,18 @@ class CustomWordService {
       final List<dynamic> decoded = jsonDecode(data);
 
       return decoded
-          .map((item) => CustomWord.fromMap(
-        Map<String, dynamic>.from(item),
-      ))
+          .map(
+            (item) => CustomWord.fromMap(
+          Map<String, dynamic>.from(item),
+        ),
+      )
           .toList();
-    } catch (e) {
+    } catch (_) {
       return [];
     }
   }
 
+  // Сохранить пользовательские слова.
   Future<void> saveWords(List<CustomWord> words) async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -40,6 +45,7 @@ class CustomWordService {
     await prefs.setString(_storageKey, data);
   }
 
+  // Сохранить фотографию в папке приложения.
   Future<String> saveImage(String sourcePath) async {
     final directory = await getApplicationDocumentsDirectory();
 
@@ -66,6 +72,7 @@ class CustomWordService {
     return copiedFile.path;
   }
 
+  // Удалить фотографию.
   Future<void> deleteImage(String? imagePath) async {
     if (imagePath == null || imagePath.isEmpty) {
       return;
@@ -78,10 +85,11 @@ class CustomWordService {
         await file.delete();
       }
     } catch (_) {
-      // Ошибка удаления фотографии не должна мешать удалению слова.
+      // Ошибка удаления фотографии не должна мешать работе приложения.
     }
   }
 
+  // Добавить новое слово.
   Future<bool> addWord(CustomWord word) async {
     final words = await loadWords();
 
@@ -101,6 +109,7 @@ class CustomWordService {
     return true;
   }
 
+  // Обновить существующее слово.
   Future<void> updateWord(CustomWord updatedWord) async {
     final words = await loadWords();
 
@@ -114,17 +123,22 @@ class CustomWordService {
     await saveWords(words);
   }
 
+  // Удалить слово из словаря.
   Future<void> removeWord(String id) async {
     final words = await loadWords();
 
-    final word = words.firstWhere(
-          (item) => item.id == id,
+    final index = words.indexWhere(
+          (word) => word.id == id,
     );
 
-    await deleteImage(word.imagePath);
+    if (index == -1) return;
 
-    words.removeWhere((item) => item.id == id);
+    final word = words[index];
+
+    words.removeAt(index);
 
     await saveWords(words);
+
+    await deleteImage(word.imagePath);
   }
 }

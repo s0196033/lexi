@@ -16,8 +16,21 @@ import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'models/custom_word.dart';
 import 'services/custom_word_service.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'config/supabase_config.dart';
+import 'services/notification_service.dart';
+import 'screens/auth_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: SupabaseConfig.projectUrl,
+    anonKey: SupabaseConfig.publishableKey,
+  );
+
+  await NotificationService.initialize();
+
   runApp(const LexiCardsApp());
 }
 
@@ -36,7 +49,28 @@ class LexiCardsApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const MainScreen(),
+      home: const AuthGate(),
+    );
+  }
+}
+
+class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<AuthState>(
+      stream: Supabase.instance.client.auth.onAuthStateChange,
+      builder: (context, snapshot) {
+        final session =
+            Supabase.instance.client.auth.currentSession;
+
+        if (session != null) {
+          return const MainScreen();
+        }
+
+        return const AuthScreen();
+      },
     );
   }
 }
@@ -378,10 +412,23 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
 
       if (result == 'edit') {
         await openWordForm(existingWord: customWord);
+
       } else if (result == 'delete') {
-        await customWordService.removeWord(customWord.id);
+        // Сначала удаляем копии слова из всех колод.
+        final deckService = UserDeckService();
+
+        await deckService.removeCustomWordFromDecks(
+          customWord.id,
+        );
+
+        // Затем удаляем исходное слово и его фотографию.
+        await customWordService.removeWord(
+          customWord.id,
+        );
+
         await loadCustomWords();
       }
+
     } else {
       showModalBottomSheet<void>(
         context: context,
@@ -932,7 +979,17 @@ class _CustomWordFormSheetState extends State<CustomWordFormSheet> {
           removeImage: removeExistingImage,
         );
 
+
         await service.updateWord(updatedWord);
+
+        // Обновляем это слово во всех колодах,
+        // в которые оно ранее было добавлено.
+        final deckService = UserDeckService();
+
+        await deckService.updateCustomWordInDecks(
+          updatedWord,
+        );
+
       }
 
       if (!mounted) return;
