@@ -60,6 +60,7 @@ class _AuthScreenState extends State<AuthScreen> {
         final response = await auth.signUp(
           email: email,
           password: password,
+          emailRedirectTo: 'lexicards://login-callback/',
         );
 
         if (response.session == null && mounted) {

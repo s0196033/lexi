@@ -1,0 +1,93 @@
+[
+  {
+    "english": "beautiful",
+    "transcription": "/ˈbjuːtɪfəl/",
+    "translation": "красивый, прекрасный",
+    "example": "She has a beautiful smile.",
+    "exampleTranslation": "У неё красивая улыбка."
+  },
+  {
+    "english": "brave",
+    "transcription": "/breɪv/",
+    "translation": "смелый, храбрый",
+    "example": "He is a brave person.",
+    "exampleTranslation": "Он смелый человек."
+  },
+  {
+    "english": "deep",
+    "transcription": "/diːp/",
+    "translation": "глубокий",
+    "example": "He has deep feelings.",
+    "exampleTranslation": "У него глубокие чувства."
+  },
+  {
+    "english": "love",
+    "transcription": "/lʌv/",
+    "translation": "любовь; любить",
+    "example": "Love makes us stronger.",
+    "exampleTranslation": "Любовь делает нас сильнее."
+  },
+  {
+    "english": "travel",
+    "transcription": "/ˈtrævəl/",
+    "translation": "путешествовать; путешествие",
+    "example": "I love to travel.",
+    "exampleTranslation": "Я люблю путешествовать."
+  },
+  {
+    "english": "airport",
+    "transcription": "/ˈeəpɔːt/",
+    "translation": "аэропорт",
+    "example": "We arrived at the airport early.",
+    "exampleTranslation": "Мы приехали в аэропорт рано."
+  },
+  {
+    "english": "ticket",
+    "transcription": "/ˈtɪkɪt/",
+    "translation": "билет",
+    "example": "I bought a plane ticket.",
+    "exampleTranslation": "Я купила билет на самолёт."
+  },
+  {
+    "english": "business",
+    "transcription": "/ˈbɪznəs/",
+    "translation": "бизнес; дело",
+    "example": "She works in business.",
+    "exampleTranslation": "Она работает в бизнесе."
+  },
+  {
+    "english": "computer",
+    "transcription": "/kəmˈpjuːtə/",
+    "translation": "компьютер",
+    "example": "My computer is new.",
+    "exampleTranslation": "Мой компьютер новый."
+  },
+  {
+    "english": "project",
+    "transcription": "/ˈprɒdʒekt/",
+    "translation": "проект",
+    "example": "We started a new project.",
+    "exampleTranslation": "Мы начали новый проект."
+  },
+  {
+    "english": "give up",
+    "transcription": "/ɡɪv ʌp/",
+    "translation": "сдаваться; бросать",
+    "example": "Never give up.",
+    "exampleTranslation": "Никогда не сдавайся."
+  },
+  {
+    "english": "find out",
+    "transcription": "/faɪnd aʊt/",
+    "translation": "выяснять; узнавать",
+    "example": "I want to find out the truth.",
+    "exampleTranslation": "Я хочу узнать правду."
+  },
+  {
+    "english": "carry on",
+    "transcription": "/ˈkæri ɒn/",
+    "translation": "продолжать",
+    "example": "Please carry on working.",
+    "exampleTranslation": "Пожалуйста, продолжай работать."
+  }
+]

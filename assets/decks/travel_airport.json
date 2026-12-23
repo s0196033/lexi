@@ -1,0 +1,429 @@
+[
+  {
+    "english": "travel",
+    "transcription": "/ˈtrævəl/",
+    "translation": "путешествовать; путешествие",
+    "example": "I love to travel.",
+    "exampleTranslation": "Я люблю путешествовать."
+  },
+  {
+    "english": "airport",
+    "transcription": "/ˈeəpɔːt/",
+    "translation": "аэропорт",
+    "example": "We arrived at the airport early.",
+    "exampleTranslation": "Мы приехали в аэропорт рано."
+  },
+  {
+    "english": "ticket",
+    "transcription": "/ˈtɪkɪt/",
+    "translation": "билет",
+    "example": "I bought a plane ticket.",
+    "exampleTranslation": "Я купила билет на самолёт."
+  },
+  {
+    "english": "passport",
+    "transcription": "/ˈpɑːspɔːt/",
+    "translation": "паспорт",
+    "example": "I use the word “passport” in everyday English.",
+    "exampleTranslation": "Я использую слово «passport» в повседневном английском."
+  },
+  {
+    "english": "luggage",
+    "transcription": "/ˈlʌɡɪdʒ/",
+    "translation": "багаж",
+    "example": "I use the word “luggage” in everyday English.",
+    "exampleTranslation": "Я использую слово «luggage» в повседневном английском."
+  },
+  {
+    "english": "suitcase",
+    "transcription": "/ˈsuːtkeɪs/",
+    "translation": "чемодан",
+    "example": "I use the word “suitcase” in everyday English.",
+    "exampleTranslation": "Я использую слово «suitcase» в повседневном английском."
+  },
+  {
+    "english": "backpack",
+    "transcription": "/ˈbækpæk/",
+    "translation": "рюкзак",
+    "example": "I use the word “backpack” in everyday English.",
+    "exampleTranslation": "Я использую слово «backpack» в повседневном английском."
+  },
+  {
+    "english": "boarding pass",
+    "transcription": "/ˈbɔːdɪŋ pɑːs/",
+    "translation": "посадочный талон",
+    "example": "I need to boarding pass before the meeting.",
+    "exampleTranslation": "Мне нужно посадочный талон перед встречей."
+  },
+  {
+    "english": "departure",
+    "transcription": "/dɪˈpɑːtʃə/",
+    "translation": "отправление; вылет",
+    "example": "I use the word “departure” in everyday English.",
+    "exampleTranslation": "Я использую слово «departure» в повседневном английском."
+  },
+  {
+    "english": "arrival",
+    "transcription": "/əˈraɪvəl/",
+    "translation": "прибытие",
+    "example": "I use the word “arrival” in everyday English.",
+    "exampleTranslation": "Я использую слово «arrival» в повседневном английском."
+  },
+  {
+    "english": "flight",
+    "transcription": "/flaɪt/",
+    "translation": "рейс; полёт",
+    "example": "I use the word “flight” in everyday English.",
+    "exampleTranslation": "Я использую слово «flight» в повседневном английском."
+  },
+  {
+    "english": "airline",
+    "transcription": "/ˈeəlaɪn/",
+    "translation": "авиакомпания",
+    "example": "I use the word “airline” in everyday English.",
+    "exampleTranslation": "Я использую слово «airline» в повседневном английском."
+  },
+  {
+    "english": "terminal",
+    "transcription": "/ˈtɜːmɪnəl/",
+    "translation": "терминал",
+    "example": "I use the word “terminal” in everyday English.",
+    "exampleTranslation": "Я использую слово «terminal» в повседневном английском."
+  },
+  {
+    "english": "gate",
+    "transcription": "/ɡeɪt/",
+    "translation": "выход на посадку",
+    "example": "I use the word “gate” in everyday English.",
+    "exampleTranslation": "Я использую слово «gate» в повседневном английском."
+  },
+  {
+    "english": "check-in",
+    "transcription": "/ˈtʃek ɪn/",
+    "translation": "регистрация на рейс",
+    "example": "I use the word “check-in” in everyday English.",
+    "exampleTranslation": "Я использую слово «check-in» в повседневном английском."
+  },
+  {
+    "english": "security",
+    "transcription": "/sɪˈkjʊərəti/",
+    "translation": "досмотр; безопасность",
+    "example": "I use the word “security” in everyday English.",
+    "exampleTranslation": "Я использую слово «security» в повседневном английском."
+  },
+  {
+    "english": "customs",
+    "transcription": "/ˈkʌstəmz/",
+    "translation": "таможня",
+    "example": "I use the word “customs” in everyday English.",
+    "exampleTranslation": "Я использую слово «customs» в повседневном английском."
+  },
+  {
+    "english": "immigration",
+    "transcription": "/ˌɪmɪˈɡreɪʃən/",
+    "translation": "паспортный контроль",
+    "example": "I use the word “immigration” in everyday English.",
+    "exampleTranslation": "Я использую слово «immigration» в повседневном английском."
+  },
+  {
+    "english": "delay",
+    "transcription": "/dɪˈleɪ/",
+    "translation": "задержка",
+    "example": "I use the word “delay” in everyday English.",
+    "exampleTranslation": "Я использую слово «delay» в повседневном английском."
+  },
+  {
+    "english": "cancel",
+    "transcription": "/ˈkænsəl/",
+    "translation": "отменять",
+    "example": "I use the word “cancel” in everyday English.",
+    "exampleTranslation": "Я использую слово «cancel» в повседневном английском."
+  },
+  {
+    "english": "lounge",
+    "transcription": "/laʊndʒ/",
+    "translation": "зал ожидания",
+    "example": "I use the word “lounge” in everyday English.",
+    "exampleTranslation": "Я использую слово «lounge» в повседневном английском."
+  },
+  {
+    "english": "aisle",
+    "transcription": "/aɪl/",
+    "translation": "проход между рядами",
+    "example": "I use the word “aisle” in everyday English.",
+    "exampleTranslation": "Я использую слово «aisle» в повседневном английском."
+  },
+  {
+    "english": "window seat",
+    "transcription": "/ˈwɪndəʊ siːt/",
+    "translation": "место у окна",
+    "example": "I need to window seat before the meeting.",
+    "exampleTranslation": "Мне нужно место у окна перед встречей."
+  },
+  {
+    "english": "aisle seat",
+    "transcription": "/aɪl siːt/",
+    "translation": "место у прохода",
+    "example": "I need to aisle seat before the meeting.",
+    "exampleTranslation": "Мне нужно место у прохода перед встречей."
+  },
+  {
+    "english": "crew",
+    "transcription": "/kruː/",
+    "translation": "экипаж",
+    "example": "I use the word “crew” in everyday English.",
+    "exampleTranslation": "Я использую слово «crew» в повседневном английском."
+  },
+  {
+    "english": "pilot",
+    "transcription": "/ˈpaɪlət/",
+    "translation": "пилот",
+    "example": "I use the word “pilot” in everyday English.",
+    "exampleTranslation": "Я использую слово «pilot» в повседневном английском."
+  },
+  {
+    "english": "cabin",
+    "transcription": "/ˈkæbɪn/",
+    "translation": "салон самолёта",
+    "example": "I use the word “cabin” in everyday English.",
+    "exampleTranslation": "Я использую слово «cabin» в повседневном английском."
+  },
+  {
+    "english": "overhead locker",
+    "transcription": "/ˌəʊvəˈhed ˈlɒkə/",
+    "translation": "багажная полка",
+    "example": "I need to overhead locker before the meeting.",
+    "exampleTranslation": "Мне нужно багажная полка перед встречей."
+  },
+  {
+    "english": "hand luggage",
+    "transcription": "/ˈhænd ˌlʌɡɪdʒ/",
+    "translation": "ручная кладь",
+    "example": "I need to hand luggage before the meeting.",
+    "exampleTranslation": "Мне нужно ручная кладь перед встречей."
+  },
+  {
+    "english": "baggage claim",
+    "transcription": "/ˈbæɡɪdʒ kleɪm/",
+    "translation": "выдача багажа",
+    "example": "I need to baggage claim before the meeting.",
+    "exampleTranslation": "Мне нужно выдача багажа перед встречей."
+  },
+  {
+    "english": "carousel",
+    "transcription": "/ˌkærəˈsel/",
+    "translation": "лента выдачи багажа",
+    "example": "I use the word “carousel” in everyday English.",
+    "exampleTranslation": "Я использую слово «carousel» в повседневном английском."
+  },
+  {
+    "english": "connection",
+    "transcription": "/kəˈnekʃən/",
+    "translation": "пересадка; стыковка",
+    "example": "I use the word “connection” in everyday English.",
+    "exampleTranslation": "Я использую слово «connection» в повседневном английском."
+  },
+  {
+    "english": "transfer",
+    "transcription": "/ˈtrænsfɜː/",
+    "translation": "пересадка; трансфер",
+    "example": "I use the word “transfer” in everyday English.",
+    "exampleTranslation": "Я использую слово «transfer» в повседневном английском."
+  },
+  {
+    "english": "destination",
+    "transcription": "/ˌdestɪˈneɪʃən/",
+    "translation": "место назначения",
+    "example": "I use the word “destination” in everyday English.",
+    "exampleTranslation": "Я использую слово «destination» в повседневном английском."
+  },
+  {
+    "english": "journey",
+    "transcription": "/ˈdʒɜːni/",
+    "translation": "путешествие; поездка",
+    "example": "I use the word “journey” in everyday English.",
+    "exampleTranslation": "Я использую слово «journey» в повседневном английском."
+  },
+  {
+    "english": "trip",
+    "transcription": "/trɪp/",
+    "translation": "поездка",
+    "example": "I use the word “trip” in everyday English.",
+    "exampleTranslation": "Я использую слово «trip» в повседневном английском."
+  },
+  {
+    "english": "voyage",
+    "transcription": "/ˈvɔɪɪdʒ/",
+    "translation": "длительное путешествие",
+    "example": "I use the word “voyage” in everyday English.",
+    "exampleTranslation": "Я использую слово «voyage» в повседневном английском."
+  },
+  {
+    "english": "accommodation",
+    "transcription": "/əˌkɒməˈdeɪʃən/",
+    "translation": "жильё; размещение",
+    "example": "I use the word “accommodation” in everyday English.",
+    "exampleTranslation": "Я использую слово «accommodation» в повседневном английском."
+  },
+  {
+    "english": "hotel",
+    "transcription": "/həʊˈtel/",
+    "translation": "отель",
+    "example": "I use the word “hotel” in everyday English.",
+    "exampleTranslation": "Я использую слово «hotel» в повседневном английском."
+  },
+  {
+    "english": "reservation",
+    "transcription": "/ˌrezəˈveɪʃən/",
+    "translation": "бронирование",
+    "example": "I use the word “reservation” in everyday English.",
+    "exampleTranslation": "Я использую слово «reservation» в повседневном английском."
+  },
+  {
+    "english": "booking",
+    "transcription": "/ˈbʊkɪŋ/",
+    "translation": "бронь; бронирование",
+    "example": "I use the word “booking” in everyday English.",
+    "exampleTranslation": "Я использую слово «booking» в повседневном английском."
+  },
+  {
+    "english": "reception",
+    "transcription": "/rɪˈsepʃən/",
+    "translation": "стойка регистрации",
+    "example": "I use the word “reception” in everyday English.",
+    "exampleTranslation": "Я использую слово «reception» в повседневном английском."
+  },
+  {
+    "english": "check out",
+    "transcription": "/ˌtʃek ˈaʊt/",
+    "translation": "выписываться из отеля",
+    "example": "I need to check out before the meeting.",
+    "exampleTranslation": "Мне нужно выписываться из отеля перед встречей."
+  },
+  {
+    "english": "check in",
+    "transcription": "/ˌtʃek ˈɪn/",
+    "translation": "регистрироваться; заселяться",
+    "example": "I need to check in before the meeting.",
+    "exampleTranslation": "Мне нужно регистрироваться перед встречей."
+  },
+  {
+    "english": "single room",
+    "transcription": "/ˈsɪŋɡəl ruːm/",
+    "translation": "одноместный номер",
+    "example": "I need to single room before the meeting.",
+    "exampleTranslation": "Мне нужно одноместный номер перед встречей."
+  },
+  {
+    "english": "double room",
+    "transcription": "/ˈdʌbəl ruːm/",
+    "translation": "двухместный номер",
+    "example": "I need to double room before the meeting.",
+    "exampleTranslation": "Мне нужно двухместный номер перед встречей."
+  },
+  {
+    "english": "available",
+    "transcription": "/əˈveɪləbəl/",
+    "translation": "доступный; свободный",
+    "example": "I use the word “available” in everyday English.",
+    "exampleTranslation": "Я использую слово «available» в повседневном английском."
+  },
+  {
+    "english": "vacancy",
+    "transcription": "/ˈveɪkənsi/",
+    "translation": "свободное место; номер",
+    "example": "I use the word “vacancy” in everyday English.",
+    "exampleTranslation": "Я использую слово «vacancy» в повседневном английском."
+  },
+  {
+    "english": "map",
+    "transcription": "/mæp/",
+    "translation": "карта",
+    "example": "I use the word “map” in everyday English.",
+    "exampleTranslation": "Я использую слово «map» в повседневном английском."
+  },
+  {
+    "english": "direction",
+    "transcription": "/dəˈrekʃən/",
+    "translation": "направление; указание пути",
+    "example": "I use the word “direction” in everyday English.",
+    "exampleTranslation": "Я использую слово «direction» в повседневном английском."
+  },
+  {
+    "english": "route",
+    "transcription": "/ruːt/",
+    "translation": "маршрут",
+    "example": "I use the word “route” in everyday English.",
+    "exampleTranslation": "Я использую слово «route» в повседневном английском."
+  },
+  {
+    "english": "交通",
+    "transcription": "/",
+    "translation": "транспорт",
+    "example": "I use the word “交通” in everyday English.",
+    "exampleTranslation": "Я использую слово «交通» в повседневном английском."
+  },
+  {
+    "english": "subway",
+    "transcription": "/ˈsʌbweɪ/",
+    "translation": "метро",
+    "example": "I use the word “subway” in everyday English.",
+    "exampleTranslation": "Я использую слово «subway» в повседневном английском."
+  },
+  {
+    "english": "underground",
+    "transcription": "/ˈʌndəɡraʊnd/",
+    "translation": "метро",
+    "example": "I use the word “underground” in everyday English.",
+    "exampleTranslation": "Я использую слово «underground» в повседневном английском."
+  },
+  {
+    "english": "platform",
+    "transcription": "/ˈplætfɔːm/",
+    "translation": "платформа",
+    "example": "I use the word “platform” in everyday English.",
+    "exampleTranslation": "Я использую слово «platform» в повседневном английском."
+  },
+  {
+    "english": "train",
+    "transcription": "/treɪn/",
+    "translation": "поезд",
+    "example": "I use the word “train” in everyday English.",
+    "exampleTranslation": "Я использую слово «train» в повседневном английском."
+  },
+  {
+    "english": "bus",
+    "transcription": "/bʌs/",
+    "translation": "автобус",
+    "example": "I use the word “bus” in everyday English.",
+    "exampleTranslation": "Я использую слово «bus» в повседневном английском."
+  },
+  {
+    "english": "taxi",
+    "transcription": "/ˈtæksi/",
+    "translation": "такси",
+    "example": "I use the word “taxi” in everyday English.",
+    "exampleTranslation": "Я использую слово «taxi» в повседневном английском."
+  },
+  {
+    "english": "rental car",
+    "transcription": "/ˈrentəl kɑː/",
+    "translation": "арендованный автомобиль",
+    "example": "I need to rental car before the meeting.",
+    "exampleTranslation": "Мне нужно арендованный автомобиль перед встречей."
+  },
+  {
+    "english": "drive",
+    "transcription": "/draɪv/",
+    "translation": "ехать за рулём",
+    "example": "I use the word “drive” in everyday English.",
+    "exampleTranslation": "Я использую слово «drive» в повседневном английском."
+  },
+  {
+    "english": "hire",
+    "transcription": "/ˈhaɪə/",
+    "translation": "арендовать; нанимать",
+    "example": "I use the word “hire” in everyday English.",
+    "exampleTranslation": "Я использую слово «hire» в повседневном английском."
+  }
+]

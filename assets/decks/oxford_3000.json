@@ -1,0 +1,646 @@
+[
+  {
+    "english": "beautiful",
+    "transcription": "/ˈbjuːtɪfəl/",
+    "translation": "красивый, прекрасный",
+    "example": "She has a beautiful smile.",
+    "exampleTranslation": "У неё красивая улыбка."
+  },
+  {
+    "english": "brave",
+    "transcription": "/breɪv/",
+    "translation": "смелый, храбрый",
+    "example": "He is a brave person.",
+    "exampleTranslation": "Он смелый человек."
+  },
+  {
+    "english": "deep",
+    "transcription": "/diːp/",
+    "translation": "глубокий",
+    "example": "He has deep feelings.",
+    "exampleTranslation": "У него глубокие чувства."
+  },
+  {
+    "english": "love",
+    "transcription": "/lʌv/",
+    "translation": "любовь; любить",
+    "example": "Love makes us stronger.",
+    "exampleTranslation": "Любовь делает нас сильнее."
+  },
+  {
+    "english": "happy",
+    "transcription": "/ˈhæpi/",
+    "translation": "счастливый",
+    "example": "I use the word “happy” in everyday English.",
+    "exampleTranslation": "Я использую слово «happy» в повседневном английском."
+  },
+  {
+    "english": "sad",
+    "transcription": "/sæd/",
+    "translation": "грустный",
+    "example": "I use the word “sad” in everyday English.",
+    "exampleTranslation": "Я использую слово «sad» в повседневном английском."
+  },
+  {
+    "english": "angry",
+    "transcription": "/ˈæŋɡri/",
+    "translation": "злой; сердитый",
+    "example": "I use the word “angry” in everyday English.",
+    "exampleTranslation": "Я использую слово «angry» в повседневном английском."
+  },
+  {
+    "english": "afraid",
+    "transcription": "/əˈfreɪd/",
+    "translation": "испуганный; боящийся",
+    "example": "I use the word “afraid” in everyday English.",
+    "exampleTranslation": "Я использую слово «afraid» в повседневном английском."
+  },
+  {
+    "english": "surprised",
+    "transcription": "/səˈpraɪzd/",
+    "translation": "удивлённый",
+    "example": "I use the word “surprised” in everyday English.",
+    "exampleTranslation": "Я использую слово «surprised» в повседневном английском."
+  },
+  {
+    "english": "excited",
+    "transcription": "/ɪkˈsaɪtɪd/",
+    "translation": "взволнованный; радостный",
+    "example": "I use the word “excited” in everyday English.",
+    "exampleTranslation": "Я использую слово «excited» в повседневном английском."
+  },
+  {
+    "english": "tired",
+    "transcription": "/ˈtaɪəd/",
+    "translation": "уставший",
+    "example": "I use the word “tired” in everyday English.",
+    "exampleTranslation": "Я использую слово «tired» в повседневном английском."
+  },
+  {
+    "english": "calm",
+    "transcription": "/kɑːm/",
+    "translation": "спокойный",
+    "example": "I use the word “calm” in everyday English.",
+    "exampleTranslation": "Я использую слово «calm» в повседневном английском."
+  },
+  {
+    "english": "kind",
+    "transcription": "/kaɪnd/",
+    "translation": "добрый",
+    "example": "I use the word “kind” in everyday English.",
+    "exampleTranslation": "Я использую слово «kind» в повседневном английском."
+  },
+  {
+    "english": "friendly",
+    "transcription": "/ˈfrendli/",
+    "translation": "дружелюбный",
+    "example": "I use the word “friendly” in everyday English.",
+    "exampleTranslation": "Я использую слово «friendly» в повседневном английском."
+  },
+  {
+    "english": "honest",
+    "transcription": "/ˈɒnɪst/",
+    "translation": "честный",
+    "example": "I use the word “honest” in everyday English.",
+    "exampleTranslation": "Я использую слово «honest» в повседневном английском."
+  },
+  {
+    "english": "polite",
+    "transcription": "/pəˈlaɪt/",
+    "translation": "вежливый",
+    "example": "I use the word “polite” in everyday English.",
+    "exampleTranslation": "Я использую слово «polite» в повседневном английском."
+  },
+  {
+    "english": "rude",
+    "transcription": "/ruːd/",
+    "translation": "грубый",
+    "example": "I use the word “rude” in everyday English.",
+    "exampleTranslation": "Я использую слово «rude» в повседневном английском."
+  },
+  {
+    "english": "clever",
+    "transcription": "/ˈklevə/",
+    "translation": "умный; сообразительный",
+    "example": "I use the word “clever” in everyday English.",
+    "exampleTranslation": "Я использую слово «clever» в повседневном английском."
+  },
+  {
+    "english": "quiet",
+    "transcription": "/ˈkwaɪət/",
+    "translation": "тихий; спокойный",
+    "example": "I use the word “quiet” in everyday English.",
+    "exampleTranslation": "Я использую слово «quiet» в повседневном английском."
+  },
+  {
+    "english": "loud",
+    "transcription": "/laʊd/",
+    "translation": "громкий",
+    "example": "I use the word “loud” in everyday English.",
+    "exampleTranslation": "Я использую слово «loud» в повседневном английском."
+  },
+  {
+    "english": "strong",
+    "transcription": "/strɒŋ/",
+    "translation": "сильный",
+    "example": "I use the word “strong” in everyday English.",
+    "exampleTranslation": "Я использую слово «strong» в повседневном английском."
+  },
+  {
+    "english": "weak",
+    "transcription": "/wiːk/",
+    "translation": "слабый",
+    "example": "I use the word “weak” in everyday English.",
+    "exampleTranslation": "Я использую слово «weak» в повседневном английском."
+  },
+  {
+    "english": "healthy",
+    "transcription": "/ˈhelθi/",
+    "translation": "здоровый",
+    "example": "I use the word “healthy” in everyday English.",
+    "exampleTranslation": "Я использую слово «healthy» в повседневном английском."
+  },
+  {
+    "english": "ill",
+    "transcription": "/ɪl/",
+    "translation": "больной",
+    "example": "I use the word “ill” in everyday English.",
+    "exampleTranslation": "Я использую слово «ill» в повседневном английском."
+  },
+  {
+    "english": "important",
+    "transcription": "/ɪmˈpɔːtənt/",
+    "translation": "важный",
+    "example": "I use the word “important” in everyday English.",
+    "exampleTranslation": "Я использую слово «important» в повседневном английском."
+  },
+  {
+    "english": "possible",
+    "transcription": "/ˈpɒsəbəl/",
+    "translation": "возможный",
+    "example": "I use the word “possible” in everyday English.",
+    "exampleTranslation": "Я использую слово «possible» в повседневном английском."
+  },
+  {
+    "english": "impossible",
+    "transcription": "/ɪmˈpɒsəbəl/",
+    "translation": "невозможный",
+    "example": "I use the word “impossible” in everyday English.",
+    "exampleTranslation": "Я использую слово «impossible» в повседневном английском."
+  },
+  {
+    "english": "different",
+    "transcription": "/ˈdɪfrənt/",
+    "translation": "разный; отличный",
+    "example": "I use the word “different” in everyday English.",
+    "exampleTranslation": "Я использую слово «different» в повседневном английском."
+  },
+  {
+    "english": "similar",
+    "transcription": "/ˈsɪmɪlə/",
+    "translation": "похожий",
+    "example": "I use the word “similar” in everyday English.",
+    "exampleTranslation": "Я использую слово «similar» в повседневном английском."
+  },
+  {
+    "english": "common",
+    "transcription": "/ˈkɒmən/",
+    "translation": "обычный; распространённый",
+    "example": "I use the word “common” in everyday English.",
+    "exampleTranslation": "Я использую слово «common» в повседневном английском."
+  },
+  {
+    "english": "special",
+    "transcription": "/ˈspeʃəl/",
+    "translation": "особенный",
+    "example": "I use the word “special” in everyday English.",
+    "exampleTranslation": "Я использую слово «special» в повседневном английском."
+  },
+  {
+    "english": "simple",
+    "transcription": "/ˈsɪmpəl/",
+    "translation": "простой",
+    "example": "I use the word “simple” in everyday English.",
+    "exampleTranslation": "Я использую слово «simple» в повседневном английском."
+  },
+  {
+    "english": "difficult",
+    "transcription": "/ˈdɪfɪkəlt/",
+    "translation": "трудный",
+    "example": "I use the word “difficult” in everyday English.",
+    "exampleTranslation": "Я использую слово «difficult» в повседневном английском."
+  },
+  {
+    "english": "easy",
+    "transcription": "/ˈiːzi/",
+    "translation": "лёгкий",
+    "example": "I use the word “easy” in everyday English.",
+    "exampleTranslation": "Я использую слово «easy» в повседневном английском."
+  },
+  {
+    "english": "early",
+    "transcription": "/ˈɜːli/",
+    "translation": "ранний; рано",
+    "example": "I use the word “early” in everyday English.",
+    "exampleTranslation": "Я использую слово «early» в повседневном английском."
+  },
+  {
+    "english": "late",
+    "transcription": "/leɪt/",
+    "translation": "поздний; поздно",
+    "example": "I use the word “late” in everyday English.",
+    "exampleTranslation": "Я использую слово «late» в повседневном английском."
+  },
+  {
+    "english": "always",
+    "transcription": "/ˈɔːlweɪz/",
+    "translation": "всегда",
+    "example": "I use the word “always” in everyday English.",
+    "exampleTranslation": "Я использую слово «always» в повседневном английском."
+  },
+  {
+    "english": "usually",
+    "transcription": "/ˈjuːʒuəli/",
+    "translation": "обычно",
+    "example": "I use the word “usually” in everyday English.",
+    "exampleTranslation": "Я использую слово «usually» в повседневном английском."
+  },
+  {
+    "english": "sometimes",
+    "transcription": "/ˈsʌmtaɪmz/",
+    "translation": "иногда",
+    "example": "I use the word “sometimes” in everyday English.",
+    "exampleTranslation": "Я использую слово «sometimes» в повседневном английском."
+  },
+  {
+    "english": "never",
+    "transcription": "/ˈnevə/",
+    "translation": "никогда",
+    "example": "I use the word “never” in everyday English.",
+    "exampleTranslation": "Я использую слово «never» в повседневном английском."
+  },
+  {
+    "english": "often",
+    "transcription": "/ˈɒfən/",
+    "translation": "часто",
+    "example": "I use the word “often” in everyday English.",
+    "exampleTranslation": "Я использую слово «often» в повседневном английском."
+  },
+  {
+    "english": "already",
+    "transcription": "/ɔːlˈredi/",
+    "translation": "уже",
+    "example": "I use the word “already” in everyday English.",
+    "exampleTranslation": "Я использую слово «already» в повседневном английском."
+  },
+  {
+    "english": "almost",
+    "transcription": "/ˈɔːlməʊst/",
+    "translation": "почти",
+    "example": "I use the word “almost” in everyday English.",
+    "exampleTranslation": "Я использую слово «almost» в повседневном английском."
+  },
+  {
+    "english": "enough",
+    "transcription": "/ɪˈnʌf/",
+    "translation": "достаточно",
+    "example": "I use the word “enough” in everyday English.",
+    "exampleTranslation": "Я использую слово «enough» в повседневном английском."
+  },
+  {
+    "english": "perhaps",
+    "transcription": "/pəˈhæps/",
+    "translation": "возможно",
+    "example": "I use the word “perhaps” in everyday English.",
+    "exampleTranslation": "Я использую слово «perhaps» в повседневном английском."
+  },
+  {
+    "english": "probably",
+    "transcription": "/ˈprɒbəbli/",
+    "translation": "вероятно",
+    "example": "I use the word “probably” in everyday English.",
+    "exampleTranslation": "Я использую слово «probably» в повседневном английском."
+  },
+  {
+    "english": "although",
+    "transcription": "/ɔːlˈðəʊ/",
+    "translation": "хотя",
+    "example": "I use the word “although” in everyday English.",
+    "exampleTranslation": "Я использую слово «although» в повседневном английском."
+  },
+  {
+    "english": "however",
+    "transcription": "/haʊˈevə/",
+    "translation": "однако",
+    "example": "I use the word “however” in everyday English.",
+    "exampleTranslation": "Я использую слово «however» в повседневном английском."
+  },
+  {
+    "english": "because",
+    "transcription": "/bɪˈkɒz/",
+    "translation": "потому что",
+    "example": "I use the word “because” in everyday English.",
+    "exampleTranslation": "Я использую слово «because» в повседневном английском."
+  },
+  {
+    "english": "therefore",
+    "transcription": "/ˈðeəfɔː/",
+    "translation": "поэтому",
+    "example": "I use the word “therefore” in everyday English.",
+    "exampleTranslation": "Я использую слово «therefore» в повседневном английском."
+  },
+  {
+    "english": "while",
+    "transcription": "/waɪl/",
+    "translation": "пока; в то время как",
+    "example": "I use the word “while” in everyday English.",
+    "exampleTranslation": "Я использую слово «while» в повседневном английском."
+  },
+  {
+    "english": "during",
+    "transcription": "/ˈdjʊərɪŋ/",
+    "translation": "во время",
+    "example": "I use the word “during” in everyday English.",
+    "exampleTranslation": "Я использую слово «during» в повседневном английском."
+  },
+  {
+    "english": "instead",
+    "transcription": "/ɪnˈsted/",
+    "translation": "вместо этого",
+    "example": "I use the word “instead” in everyday English.",
+    "exampleTranslation": "Я использую слово «instead» в повседневном английском."
+  },
+  {
+    "english": "idea",
+    "transcription": "/aɪˈdɪə/",
+    "translation": "идея",
+    "example": "I use the word “idea” in everyday English.",
+    "exampleTranslation": "Я использую слово «idea» в повседневном английском."
+  },
+  {
+    "english": "thought",
+    "transcription": "/θɔːt/",
+    "translation": "мысль",
+    "example": "I use the word “thought” in everyday English.",
+    "exampleTranslation": "Я использую слово «thought» в повседневном английском."
+  },
+  {
+    "english": "feeling",
+    "transcription": "/ˈfiːlɪŋ/",
+    "translation": "чувство",
+    "example": "I use the word “feeling” in everyday English.",
+    "exampleTranslation": "Я использую слово «feeling» в повседневном английском."
+  },
+  {
+    "english": "memory",
+    "transcription": "/ˈmeməri/",
+    "translation": "память; воспоминание",
+    "example": "I use the word “memory” in everyday English.",
+    "exampleTranslation": "Я использую слово «memory» в повседневном английском."
+  },
+  {
+    "english": "reason",
+    "transcription": "/ˈriːzən/",
+    "translation": "причина",
+    "example": "I use the word “reason” in everyday English.",
+    "exampleTranslation": "Я использую слово «reason» в повседневном английском."
+  },
+  {
+    "english": "choice",
+    "transcription": "/tʃɔɪs/",
+    "translation": "выбор",
+    "example": "I use the word “choice” in everyday English.",
+    "exampleTranslation": "Я использую слово «choice» в повседневном английском."
+  },
+  {
+    "english": "chance",
+    "transcription": "/tʃɑːns/",
+    "translation": "шанс; возможность",
+    "example": "I use the word “chance” in everyday English.",
+    "exampleTranslation": "Я использую слово «chance» в повседневном английском."
+  },
+  {
+    "english": "change",
+    "transcription": "/tʃeɪndʒ/",
+    "translation": "изменение; менять",
+    "example": "I use the word “change” in everyday English.",
+    "exampleTranslation": "Я использую слово «change» в повседневном английском."
+  },
+  {
+    "english": "problem",
+    "transcription": "/ˈprɒbləm/",
+    "translation": "проблема",
+    "example": "I use the word “problem” in everyday English.",
+    "exampleTranslation": "Я использую слово «problem» в повседневном английском."
+  },
+  {
+    "english": "solution",
+    "transcription": "/səˈluːʃən/",
+    "translation": "решение",
+    "example": "I use the word “solution” in everyday English.",
+    "exampleTranslation": "Я использую слово «solution» в повседневном английском."
+  },
+  {
+    "english": "question",
+    "transcription": "/ˈkwestʃən/",
+    "translation": "вопрос",
+    "example": "I use the word “question” in everyday English.",
+    "exampleTranslation": "Я использую слово «question» в повседневном английском."
+  },
+  {
+    "english": "answer",
+    "transcription": "/ˈɑːnsə/",
+    "translation": "ответ",
+    "example": "I use the word “answer” in everyday English.",
+    "exampleTranslation": "Я использую слово «answer» в повседневном английском."
+  },
+  {
+    "english": "language",
+    "transcription": "/ˈlæŋɡwɪdʒ/",
+    "translation": "язык",
+    "example": "I use the word “language” in everyday English.",
+    "exampleTranslation": "Я использую слово «language» в повседневном английском."
+  },
+  {
+    "english": "word",
+    "transcription": "/wɜːd/",
+    "translation": "слово",
+    "example": "I use the word “word” in everyday English.",
+    "exampleTranslation": "Я использую слово «word» в повседневном английском."
+  },
+  {
+    "english": "sentence",
+    "transcription": "/ˈsentəns/",
+    "translation": "предложение",
+    "example": "I use the word “sentence” in everyday English.",
+    "exampleTranslation": "Я использую слово «sentence» в повседневном английском."
+  },
+  {
+    "english": "meaning",
+    "transcription": "/ˈmiːnɪŋ/",
+    "translation": "значение; смысл",
+    "example": "I use the word “meaning” in everyday English.",
+    "exampleTranslation": "Я использую слово «meaning» в повседневном английском."
+  },
+  {
+    "english": "learn",
+    "transcription": "/lɜːn/",
+    "translation": "учить; узнавать",
+    "example": "I use the word “learn” in everyday English.",
+    "exampleTranslation": "Я использую слово «learn» в повседневном английском."
+  },
+  {
+    "english": "teach",
+    "transcription": "/tiːtʃ/",
+    "translation": "обучать",
+    "example": "I use the word “teach” in everyday English.",
+    "exampleTranslation": "Я использую слово «teach» в повседневном английском."
+  },
+  {
+    "english": "remember",
+    "transcription": "/rɪˈmembə/",
+    "translation": "помнить",
+    "example": "I use the word “remember” in everyday English.",
+    "exampleTranslation": "Я использую слово «remember» в повседневном английском."
+  },
+  {
+    "english": "forget",
+    "transcription": "/fəˈɡet/",
+    "translation": "забывать",
+    "example": "I use the word “forget” in everyday English.",
+    "exampleTranslation": "Я использую слово «forget» в повседневном английском."
+  },
+  {
+    "english": "understand",
+    "transcription": "/ˌʌndəˈstænd/",
+    "translation": "понимать",
+    "example": "I use the word “understand” in everyday English.",
+    "exampleTranslation": "Я использую слово «understand» в повседневном английском."
+  },
+  {
+    "english": "explain",
+    "transcription": "/ɪkˈspleɪn/",
+    "translation": "объяснять",
+    "example": "I use the word “explain” in everyday English.",
+    "exampleTranslation": "Я использую слово «explain» в повседневном английском."
+  },
+  {
+    "english": "describe",
+    "transcription": "/dɪˈskraɪb/",
+    "translation": "описывать",
+    "example": "I use the word “describe” in everyday English.",
+    "exampleTranslation": "Я использую слово «describe» в повседневном английском."
+  },
+  {
+    "english": "improve",
+    "transcription": "/ɪmˈpruːv/",
+    "translation": "улучшать",
+    "example": "I use the word “improve” in everyday English.",
+    "exampleTranslation": "Я использую слово «improve» в повседневном английском."
+  },
+  {
+    "english": "develop",
+    "transcription": "/dɪˈveləp/",
+    "translation": "развивать",
+    "example": "I use the word “develop” in everyday English.",
+    "exampleTranslation": "Я использую слово «develop» в повседневном английском."
+  },
+  {
+    "english": "create",
+    "transcription": "/kriˈeɪt/",
+    "translation": "создавать",
+    "example": "I use the word “create” in everyday English.",
+    "exampleTranslation": "Я использую слово «create» в повседневном английском."
+  },
+  {
+    "english": "build",
+    "transcription": "/bɪld/",
+    "translation": "строить; создавать",
+    "example": "I use the word “build” in everyday English.",
+    "exampleTranslation": "Я использую слово «build» в повседневном английском."
+  },
+  {
+    "english": "choose",
+    "transcription": "/tʃuːz/",
+    "translation": "выбирать",
+    "example": "I use the word “choose” in everyday English.",
+    "exampleTranslation": "Я использую слово «choose» в повседневном английском."
+  },
+  {
+    "english": "decide",
+    "transcription": "/dɪˈsaɪd/",
+    "translation": "решать",
+    "example": "I use the word “decide” in everyday English.",
+    "exampleTranslation": "Я использую слово «decide» в повседневном английском."
+  },
+  {
+    "english": "believe",
+    "transcription": "/bɪˈliːv/",
+    "translation": "верить; считать",
+    "example": "I use the word “believe” in everyday English.",
+    "exampleTranslation": "Я использую слово «believe» в повседневном английском."
+  },
+  {
+    "english": "hope",
+    "transcription": "/həʊp/",
+    "translation": "надеяться; надежда",
+    "example": "I use the word “hope” in everyday English.",
+    "exampleTranslation": "Я использую слово «hope» в повседневном английском."
+  },
+  {
+    "english": "wish",
+    "transcription": "/wɪʃ/",
+    "translation": "желать; желание",
+    "example": "I use the word “wish” in everyday English.",
+    "exampleTranslation": "Я использую слово «wish» в повседневном английском."
+  },
+  {
+    "english": "need",
+    "transcription": "/niːd/",
+    "translation": "нуждаться; потребность",
+    "example": "I use the word “need” in everyday English.",
+    "exampleTranslation": "Я использую слово «need» в повседневном английском."
+  },
+  {
+    "english": "want",
+    "transcription": "/wɒnt/",
+    "translation": "хотеть",
+    "example": "I use the word “want” in everyday English.",
+    "exampleTranslation": "Я использую слово «want» в повседневном английском."
+  },
+  {
+    "english": "prefer",
+    "transcription": "/prɪˈfɜː/",
+    "translation": "предпочитать",
+    "example": "I use the word “prefer” in everyday English.",
+    "exampleTranslation": "Я использую слово «prefer» в повседневном английском."
+  },
+  {
+    "english": "enjoy",
+    "transcription": "/ɪnˈdʒɔɪ/",
+    "translation": "наслаждаться",
+    "example": "I use the word “enjoy” in everyday English.",
+    "exampleTranslation": "Я использую слово «enjoy» в повседневном английском."
+  },
+  {
+    "english": "avoid",
+    "transcription": "/əˈvɔɪd/",
+    "translation": "избегать",
+    "example": "I use the word “avoid” in everyday English.",
+    "exampleTranslation": "Я использую слово «avoid» в повседневном английском."
+  },
+  {
+    "english": "allow",
+    "transcription": "/əˈlaʊ/",
+    "translation": "разрешать",
+    "example": "I use the word “allow” in everyday English.",
+    "exampleTranslation": "Я использую слово «allow» в повседневном английском."
+  },
+  {
+    "english": "expect",
+    "transcription": "/ɪkˈspekt/",
+    "translation": "ожидать",
+    "example": "I use the word “expect” in everyday English.",
+    "exampleTranslation": "Я использую слово «expect» в повседневном английском."
+  }
+]

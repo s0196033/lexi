@@ -1,0 +1,1241 @@
+[
+  {
+    "english": "give up",
+    "transcription": "/ɡɪv ʌp/",
+    "translation": "сдаваться; бросать",
+    "example": "Never give up.",
+    "exampleTranslation": "Никогда не сдавайся."
+  },
+  {
+    "english": "find out",
+    "transcription": "/faɪnd aʊt/",
+    "translation": "выяснять; узнавать",
+    "example": "I want to find out the truth.",
+    "exampleTranslation": "Я хочу узнать правду."
+  },
+  {
+    "english": "carry on",
+    "transcription": "/ˈkæri ɒn/",
+    "translation": "продолжать",
+    "example": "Please carry on working.",
+    "exampleTranslation": "Пожалуйста, продолжай работать."
+  },
+  {
+    "english": "look after",
+    "transcription": "/lʊk ˈɑːftə/",
+    "translation": "заботиться о",
+    "example": "I need to look after before the meeting.",
+    "exampleTranslation": "Мне нужно заботиться о перед встречей."
+  },
+  {
+    "english": "look for",
+    "transcription": "/lʊk fɔː/",
+    "translation": "искать",
+    "example": "I need to look for before the meeting.",
+    "exampleTranslation": "Мне нужно искать перед встречей."
+  },
+  {
+    "english": "look forward to",
+    "transcription": "/lʊk ˈfɔːwəd tuː/",
+    "translation": "с нетерпением ждать",
+    "example": "I need to look forward to before the meeting.",
+    "exampleTranslation": "Мне нужно с нетерпением ждать перед встречей."
+  },
+  {
+    "english": "look up",
+    "transcription": "/lʊk ʌp/",
+    "translation": "искать информацию; смотреть значение",
+    "example": "I need to look up before the meeting.",
+    "exampleTranslation": "Мне нужно искать информацию перед встречей."
+  },
+  {
+    "english": "look into",
+    "transcription": "/lʊk ˈɪntuː/",
+    "translation": "изучать; расследовать",
+    "example": "I need to look into before the meeting.",
+    "exampleTranslation": "Мне нужно изучать перед встречей."
+  },
+  {
+    "english": "look out",
+    "transcription": "/lʊk aʊt/",
+    "translation": "быть осторожным",
+    "example": "I need to look out before the meeting.",
+    "exampleTranslation": "Мне нужно быть осторожным перед встречей."
+  },
+  {
+    "english": "look around",
+    "transcription": "/lʊk əˈraʊnd/",
+    "translation": "осматриваться",
+    "example": "I need to look around before the meeting.",
+    "exampleTranslation": "Мне нужно осматриваться перед встречей."
+  },
+  {
+    "english": "look back",
+    "transcription": "/lʊk bæk/",
+    "translation": "вспоминать; оглядываться",
+    "example": "I need to look back before the meeting.",
+    "exampleTranslation": "Мне нужно вспоминать перед встречей."
+  },
+  {
+    "english": "look down on",
+    "transcription": "/lʊk daʊn ɒn/",
+    "translation": "смотреть свысока",
+    "example": "I need to look down on before the meeting.",
+    "exampleTranslation": "Мне нужно смотреть свысока перед встречей."
+  },
+  {
+    "english": "look up to",
+    "transcription": "/lʊk ʌp tuː/",
+    "translation": "уважать; равняться на",
+    "example": "I need to look up to before the meeting.",
+    "exampleTranslation": "Мне нужно уважать перед встречей."
+  },
+  {
+    "english": "get up",
+    "transcription": "/ɡet ʌp/",
+    "translation": "вставать",
+    "example": "I need to get up before the meeting.",
+    "exampleTranslation": "Мне нужно вставать перед встречей."
+  },
+  {
+    "english": "get on",
+    "transcription": "/ɡet ɒn/",
+    "translation": "ладить; продолжать",
+    "example": "I need to get on before the meeting.",
+    "exampleTranslation": "Мне нужно ладить перед встречей."
+  },
+  {
+    "english": "get off",
+    "transcription": "/ɡet ɒf/",
+    "translation": "выходить из транспорта",
+    "example": "I need to get off before the meeting.",
+    "exampleTranslation": "Мне нужно выходить из транспорта перед встречей."
+  },
+  {
+    "english": "get in",
+    "transcription": "/ɡet ɪn/",
+    "translation": "входить; прибывать",
+    "example": "I need to get in before the meeting.",
+    "exampleTranslation": "Мне нужно входить перед встречей."
+  },
+  {
+    "english": "get out",
+    "transcription": "/ɡet aʊt/",
+    "translation": "выходить",
+    "example": "I need to get out before the meeting.",
+    "exampleTranslation": "Мне нужно выходить перед встречей."
+  },
+  {
+    "english": "get over",
+    "transcription": "/ɡet ˈəʊvə/",
+    "translation": "преодолевать; оправляться",
+    "example": "I need to get over before the meeting.",
+    "exampleTranslation": "Мне нужно преодолевать перед встречей."
+  },
+  {
+    "english": "get along",
+    "transcription": "/ɡet əˈlɒŋ/",
+    "translation": "ладить",
+    "example": "I need to get along before the meeting.",
+    "exampleTranslation": "Мне нужно ладить перед встречей."
+  },
+  {
+    "english": "get away",
+    "transcription": "/ɡet əˈweɪ/",
+    "translation": "уезжать; сбегать",
+    "example": "I need to get away before the meeting.",
+    "exampleTranslation": "Мне нужно уезжать перед встречей."
+  },
+  {
+    "english": "get back",
+    "transcription": "/ɡet bæk/",
+    "translation": "возвращаться",
+    "example": "I need to get back before the meeting.",
+    "exampleTranslation": "Мне нужно возвращаться перед встречей."
+  },
+  {
+    "english": "get by",
+    "transcription": "/ɡet baɪ/",
+    "translation": "справляться; обходиться",
+    "example": "I need to get by before the meeting.",
+    "exampleTranslation": "Мне нужно справляться перед встречей."
+  },
+  {
+    "english": "get through",
+    "transcription": "/ɡet θruː/",
+    "translation": "проходить через; дозваниваться",
+    "example": "I need to get through before the meeting.",
+    "exampleTranslation": "Мне нужно проходить через перед встречей."
+  },
+  {
+    "english": "get together",
+    "transcription": "/ɡet təˈɡeðə/",
+    "translation": "собираться вместе",
+    "example": "I need to get together before the meeting.",
+    "exampleTranslation": "Мне нужно собираться вместе перед встречей."
+  },
+  {
+    "english": "get down",
+    "transcription": "/ɡet daʊn/",
+    "translation": "приступать; подавлять",
+    "example": "I need to get down before the meeting.",
+    "exampleTranslation": "Мне нужно приступать перед встречей."
+  },
+  {
+    "english": "take off",
+    "transcription": "/teɪk ɒf/",
+    "translation": "взлетать; снимать",
+    "example": "I need to take off before the meeting.",
+    "exampleTranslation": "Мне нужно взлетать перед встречей."
+  },
+  {
+    "english": "take up",
+    "transcription": "/teɪk ʌp/",
+    "translation": "начинать заниматься",
+    "example": "I need to take up before the meeting.",
+    "exampleTranslation": "Мне нужно начинать заниматься перед встречей."
+  },
+  {
+    "english": "take on",
+    "transcription": "/teɪk ɒn/",
+    "translation": "брать на себя",
+    "example": "I need to take on before the meeting.",
+    "exampleTranslation": "Мне нужно брать на себя перед встречей."
+  },
+  {
+    "english": "take over",
+    "transcription": "/teɪk ˈəʊvə/",
+    "translation": "принимать управление",
+    "example": "I need to take over before the meeting.",
+    "exampleTranslation": "Мне нужно принимать управление перед встречей."
+  },
+  {
+    "english": "take out",
+    "transcription": "/teɪk aʊt/",
+    "translation": "вынимать; приглашать",
+    "example": "I need to take out before the meeting.",
+    "exampleTranslation": "Мне нужно вынимать перед встречей."
+  },
+  {
+    "english": "take back",
+    "transcription": "/teɪk bæk/",
+    "translation": "забирать обратно",
+    "example": "I need to take back before the meeting.",
+    "exampleTranslation": "Мне нужно забирать обратно перед встречей."
+  },
+  {
+    "english": "put on",
+    "transcription": "/pʊt ɒn/",
+    "translation": "надевать; включать",
+    "example": "I need to put on before the meeting.",
+    "exampleTranslation": "Мне нужно надевать перед встречей."
+  },
+  {
+    "english": "put off",
+    "transcription": "/pʊt ɒf/",
+    "translation": "откладывать",
+    "example": "I need to put off before the meeting.",
+    "exampleTranslation": "Мне нужно откладывать перед встречей."
+  },
+  {
+    "english": "put up with",
+    "transcription": "/pʊt ʌp wɪð/",
+    "translation": "терпеть",
+    "example": "I need to put up with before the meeting.",
+    "exampleTranslation": "Мне нужно терпеть перед встречей."
+  },
+  {
+    "english": "put away",
+    "transcription": "/pʊt əˈweɪ/",
+    "translation": "убирать на место",
+    "example": "I need to put away before the meeting.",
+    "exampleTranslation": "Мне нужно убирать на место перед встречей."
+  },
+  {
+    "english": "put out",
+    "transcription": "/pʊt aʊt/",
+    "translation": "тушить; выставлять",
+    "example": "I need to put out before the meeting.",
+    "exampleTranslation": "Мне нужно тушить перед встречей."
+  },
+  {
+    "english": "put down",
+    "transcription": "/pʊt daʊn/",
+    "translation": "класть; унижать",
+    "example": "I need to put down before the meeting.",
+    "exampleTranslation": "Мне нужно класть перед встречей."
+  },
+  {
+    "english": "put forward",
+    "transcription": "/pʊt ˈfɔːwəd/",
+    "translation": "выдвигать",
+    "example": "I need to put forward before the meeting.",
+    "exampleTranslation": "Мне нужно выдвигать перед встречей."
+  },
+  {
+    "english": "come back",
+    "transcription": "/kʌm bæk/",
+    "translation": "возвращаться",
+    "example": "I need to come back before the meeting.",
+    "exampleTranslation": "Мне нужно возвращаться перед встречей."
+  },
+  {
+    "english": "come in",
+    "transcription": "/kʌm ɪn/",
+    "translation": "входить",
+    "example": "I need to come in before the meeting.",
+    "exampleTranslation": "Мне нужно входить перед встречей."
+  },
+  {
+    "english": "come out",
+    "transcription": "/kʌm aʊt/",
+    "translation": "выходить; публиковаться",
+    "example": "I need to come out before the meeting.",
+    "exampleTranslation": "Мне нужно выходить перед встречей."
+  },
+  {
+    "english": "come up",
+    "transcription": "/kʌm ʌp/",
+    "translation": "возникать",
+    "example": "I need to come up before the meeting.",
+    "exampleTranslation": "Мне нужно возникать перед встречей."
+  },
+  {
+    "english": "come across",
+    "transcription": "/kʌm əˈkrɒs/",
+    "translation": "случайно встретить; натолкнуться",
+    "example": "I need to come across before the meeting.",
+    "exampleTranslation": "Мне нужно случайно встретить перед встречей."
+  },
+  {
+    "english": "come up with",
+    "transcription": "/kʌm ʌp wɪð/",
+    "translation": "придумывать",
+    "example": "I need to come up with before the meeting.",
+    "exampleTranslation": "Мне нужно придумывать перед встречей."
+  },
+  {
+    "english": "come along",
+    "transcription": "/kʌm əˈlɒŋ/",
+    "translation": "присоединяться; продвигаться",
+    "example": "I need to come along before the meeting.",
+    "exampleTranslation": "Мне нужно присоединяться перед встречей."
+  },
+  {
+    "english": "come over",
+    "transcription": "/kʌm ˈəʊvə/",
+    "translation": "заходить в гости",
+    "example": "I need to come over before the meeting.",
+    "exampleTranslation": "Мне нужно заходить в гости перед встречей."
+  },
+  {
+    "english": "come down with",
+    "transcription": "/kʌm daʊn wɪð/",
+    "translation": "заболеть",
+    "example": "I need to come down with before the meeting.",
+    "exampleTranslation": "Мне нужно заболеть перед встречей."
+  },
+  {
+    "english": "go on",
+    "transcription": "/ɡəʊ ɒn/",
+    "translation": "продолжаться",
+    "example": "I need to go on before the meeting.",
+    "exampleTranslation": "Мне нужно продолжаться перед встречей."
+  },
+  {
+    "english": "go out",
+    "transcription": "/ɡəʊ aʊt/",
+    "translation": "выходить; встречаться",
+    "example": "I need to go out before the meeting.",
+    "exampleTranslation": "Мне нужно выходить перед встречей."
+  },
+  {
+    "english": "go back",
+    "transcription": "/ɡəʊ bæk/",
+    "translation": "возвращаться",
+    "example": "I need to go back before the meeting.",
+    "exampleTranslation": "Мне нужно возвращаться перед встречей."
+  },
+  {
+    "english": "go away",
+    "transcription": "/ɡəʊ əˈweɪ/",
+    "translation": "уходить; уезжать",
+    "example": "I need to go away before the meeting.",
+    "exampleTranslation": "Мне нужно уходить перед встречей."
+  },
+  {
+    "english": "go through",
+    "transcription": "/ɡəʊ θruː/",
+    "translation": "проходить через; изучать",
+    "example": "I need to go through before the meeting.",
+    "exampleTranslation": "Мне нужно проходить через перед встречей."
+  },
+  {
+    "english": "go ahead",
+    "transcription": "/ɡəʊ əˈhed/",
+    "translation": "продолжать; действовать",
+    "example": "I need to go ahead before the meeting.",
+    "exampleTranslation": "Мне нужно продолжать перед встречей."
+  },
+  {
+    "english": "go off",
+    "transcription": "/ɡəʊ ɒf/",
+    "translation": "сработать; испортиться",
+    "example": "I need to go off before the meeting.",
+    "exampleTranslation": "Мне нужно сработать перед встречей."
+  },
+  {
+    "english": "go over",
+    "transcription": "/ɡəʊ ˈəʊvə/",
+    "translation": "повторять; проверять",
+    "example": "I need to go over before the meeting.",
+    "exampleTranslation": "Мне нужно повторять перед встречей."
+  },
+  {
+    "english": "go along with",
+    "transcription": "/ɡəʊ əˈlɒŋ wɪð/",
+    "translation": "соглашаться с",
+    "example": "I need to go along with before the meeting.",
+    "exampleTranslation": "Мне нужно соглашаться с перед встречей."
+  },
+  {
+    "english": "go without",
+    "transcription": "/ɡəʊ wɪˈðaʊt/",
+    "translation": "обходиться без",
+    "example": "I need to go without before the meeting.",
+    "exampleTranslation": "Мне нужно обходиться без перед встречей."
+  },
+  {
+    "english": "break down",
+    "transcription": "/breɪk daʊn/",
+    "translation": "ломаться; терять самообладание",
+    "example": "I need to break down before the meeting.",
+    "exampleTranslation": "Мне нужно ломаться перед встречей."
+  },
+  {
+    "english": "break up",
+    "transcription": "/breɪk ʌp/",
+    "translation": "расставаться; распадаться",
+    "example": "I need to break up before the meeting.",
+    "exampleTranslation": "Мне нужно расставаться перед встречей."
+  },
+  {
+    "english": "break into",
+    "transcription": "/breɪk ˈɪntuː/",
+    "translation": "врываться",
+    "example": "I need to break into before the meeting.",
+    "exampleTranslation": "Мне нужно врываться перед встречей."
+  },
+  {
+    "english": "break out",
+    "transcription": "/breɪk aʊt/",
+    "translation": "вспыхивать; начинаться",
+    "example": "I need to break out before the meeting.",
+    "exampleTranslation": "Мне нужно вспыхивать перед встречей."
+  },
+  {
+    "english": "break off",
+    "transcription": "/breɪk ɒf/",
+    "translation": "прерывать; прекращать",
+    "example": "I need to break off before the meeting.",
+    "exampleTranslation": "Мне нужно прерывать перед встречей."
+  },
+  {
+    "english": "bring up",
+    "transcription": "/brɪŋ ʌp/",
+    "translation": "воспитывать; поднимать тему",
+    "example": "I need to bring up before the meeting.",
+    "exampleTranslation": "Мне нужно воспитывать перед встречей."
+  },
+  {
+    "english": "bring back",
+    "transcription": "/brɪŋ bæk/",
+    "translation": "возвращать; напоминать",
+    "example": "I need to bring back before the meeting.",
+    "exampleTranslation": "Мне нужно возвращать перед встречей."
+  },
+  {
+    "english": "bring about",
+    "transcription": "/brɪŋ əˈbaʊt/",
+    "translation": "вызывать; приводить к",
+    "example": "I need to bring about before the meeting.",
+    "exampleTranslation": "Мне нужно вызывать перед встречей."
+  },
+  {
+    "english": "bring in",
+    "transcription": "/brɪŋ ɪn/",
+    "translation": "приносить доход; вводить",
+    "example": "I need to bring in before the meeting.",
+    "exampleTranslation": "Мне нужно приносить доход перед встречей."
+  },
+  {
+    "english": "turn on",
+    "transcription": "/tɜːn ɒn/",
+    "translation": "включать",
+    "example": "I need to turn on before the meeting.",
+    "exampleTranslation": "Мне нужно включать перед встречей."
+  },
+  {
+    "english": "turn off",
+    "transcription": "/tɜːn ɒf/",
+    "translation": "выключать",
+    "example": "I need to turn off before the meeting.",
+    "exampleTranslation": "Мне нужно выключать перед встречей."
+  },
+  {
+    "english": "turn up",
+    "transcription": "/tɜːn ʌp/",
+    "translation": "появляться; увеличивать громкость",
+    "example": "I need to turn up before the meeting.",
+    "exampleTranslation": "Мне нужно появляться перед встречей."
+  },
+  {
+    "english": "turn down",
+    "transcription": "/tɜːn daʊn/",
+    "translation": "отклонять; убавлять",
+    "example": "I need to turn down before the meeting.",
+    "exampleTranslation": "Мне нужно отклонять перед встречей."
+  },
+  {
+    "english": "turn out",
+    "transcription": "/tɜːn aʊt/",
+    "translation": "оказываться",
+    "example": "I need to turn out before the meeting.",
+    "exampleTranslation": "Мне нужно оказываться перед встречей."
+  },
+  {
+    "english": "turn into",
+    "transcription": "/tɜːn ˈɪntuː/",
+    "translation": "превращаться в",
+    "example": "I need to turn into before the meeting.",
+    "exampleTranslation": "Мне нужно превращаться в перед встречей."
+  },
+  {
+    "english": "turn around",
+    "transcription": "/tɜːn əˈraʊnd/",
+    "translation": "разворачиваться; менять ситуацию",
+    "example": "I need to turn around before the meeting.",
+    "exampleTranslation": "Мне нужно разворачиваться перед встречей."
+  },
+  {
+    "english": "turn over",
+    "transcription": "/tɜːn ˈəʊvə/",
+    "translation": "переворачивать; передавать",
+    "example": "I need to turn over before the meeting.",
+    "exampleTranslation": "Мне нужно переворачивать перед встречей."
+  },
+  {
+    "english": "run out of",
+    "transcription": "/rʌn aʊt əv/",
+    "translation": "исчерпать запас",
+    "example": "I need to run out of before the meeting.",
+    "exampleTranslation": "Мне нужно исчерпать запас перед встречей."
+  },
+  {
+    "english": "run into",
+    "transcription": "/rʌn ˈɪntuː/",
+    "translation": "случайно встретить; столкнуться",
+    "example": "I need to run into before the meeting.",
+    "exampleTranslation": "Мне нужно случайно встретить перед встречей."
+  },
+  {
+    "english": "run away",
+    "transcription": "/rʌn əˈweɪ/",
+    "translation": "убегать",
+    "example": "I need to run away before the meeting.",
+    "exampleTranslation": "Мне нужно убегать перед встречей."
+  },
+  {
+    "english": "run over",
+    "transcription": "/rʌn ˈəʊvə/",
+    "translation": "переехать; просмотреть",
+    "example": "I need to run over before the meeting.",
+    "exampleTranslation": "Мне нужно переехать перед встречей."
+  },
+  {
+    "english": "run through",
+    "transcription": "/rʌn θruː/",
+    "translation": "быстро повторить",
+    "example": "I need to run through before the meeting.",
+    "exampleTranslation": "Мне нужно быстро повторить перед встречей."
+  },
+  {
+    "english": "set up",
+    "transcription": "/set ʌp/",
+    "translation": "организовать; настроить",
+    "example": "I need to set up before the meeting.",
+    "exampleTranslation": "Мне нужно организовать перед встречей."
+  },
+  {
+    "english": "set off",
+    "transcription": "/set ɒf/",
+    "translation": "отправляться; запускать",
+    "example": "I need to set off before the meeting.",
+    "exampleTranslation": "Мне нужно отправляться перед встречей."
+  },
+  {
+    "english": "set out",
+    "transcription": "/set aʊt/",
+    "translation": "отправляться; излагать",
+    "example": "I need to set out before the meeting.",
+    "exampleTranslation": "Мне нужно отправляться перед встречей."
+  },
+  {
+    "english": "set aside",
+    "transcription": "/set əˈsaɪd/",
+    "translation": "откладывать; выделять",
+    "example": "I need to set aside before the meeting.",
+    "exampleTranslation": "Мне нужно откладывать перед встречей."
+  },
+  {
+    "english": "set back",
+    "transcription": "/set bæk/",
+    "translation": "задерживать; обходиться в сумму",
+    "example": "I need to set back before the meeting.",
+    "exampleTranslation": "Мне нужно задерживать перед встречей."
+  },
+  {
+    "english": "work out",
+    "transcription": "/wɜːk aʊt/",
+    "translation": "решать; тренироваться; получаться",
+    "example": "I need to work out before the meeting.",
+    "exampleTranslation": "Мне нужно решать перед встречей."
+  },
+  {
+    "english": "work on",
+    "transcription": "/wɜːk ɒn/",
+    "translation": "работать над",
+    "example": "I need to work on before the meeting.",
+    "exampleTranslation": "Мне нужно работать над перед встречей."
+  },
+  {
+    "english": "work through",
+    "transcription": "/wɜːk θruː/",
+    "translation": "прорабатывать",
+    "example": "I need to work through before the meeting.",
+    "exampleTranslation": "Мне нужно прорабатывать перед встречей."
+  },
+  {
+    "english": "work up",
+    "transcription": "/wɜːk ʌp/",
+    "translation": "развивать; вызывать",
+    "example": "I need to work up before the meeting.",
+    "exampleTranslation": "Мне нужно развивать перед встречей."
+  },
+  {
+    "english": "pick up",
+    "transcription": "/pɪk ʌp/",
+    "translation": "поднимать; забирать; усваивать",
+    "example": "I need to pick up before the meeting.",
+    "exampleTranslation": "Мне нужно поднимать перед встречей."
+  },
+  {
+    "english": "pick out",
+    "transcription": "/pɪk aʊt/",
+    "translation": "выбирать; различать",
+    "example": "I need to pick out before the meeting.",
+    "exampleTranslation": "Мне нужно выбирать перед встречей."
+  },
+  {
+    "english": "pick on",
+    "transcription": "/pɪk ɒn/",
+    "translation": "дразнить; придираться",
+    "example": "I need to pick on before the meeting.",
+    "exampleTranslation": "Мне нужно дразнить перед встречей."
+  },
+  {
+    "english": "drop off",
+    "transcription": "/drɒp ɒf/",
+    "translation": "подвозить; засыпать",
+    "example": "I need to drop off before the meeting.",
+    "exampleTranslation": "Мне нужно подвозить перед встречей."
+  },
+  {
+    "english": "drop by",
+    "transcription": "/drɒp baɪ/",
+    "translation": "зайти ненадолго",
+    "example": "I need to drop by before the meeting.",
+    "exampleTranslation": "Мне нужно зайти ненадолго перед встречей."
+  },
+  {
+    "english": "drop out",
+    "transcription": "/drɒp aʊt/",
+    "translation": "бросить учёбу; выйти",
+    "example": "I need to drop out before the meeting.",
+    "exampleTranslation": "Мне нужно бросить учёбу перед встречей."
+  },
+  {
+    "english": "call off",
+    "transcription": "/kɔːl ɒf/",
+    "translation": "отменять",
+    "example": "I need to call off before the meeting.",
+    "exampleTranslation": "Мне нужно отменять перед встречей."
+  },
+  {
+    "english": "call back",
+    "transcription": "/kɔːl bæk/",
+    "translation": "перезвонить",
+    "example": "I need to call back before the meeting.",
+    "exampleTranslation": "Мне нужно перезвонить перед встречей."
+  },
+  {
+    "english": "call for",
+    "transcription": "/kɔːl fɔː/",
+    "translation": "требовать; заходить за",
+    "example": "I need to call for before the meeting.",
+    "exampleTranslation": "Мне нужно требовать перед встречей."
+  },
+  {
+    "english": "call on",
+    "transcription": "/kɔːl ɒn/",
+    "translation": "посетить; обратиться к",
+    "example": "I need to call on before the meeting.",
+    "exampleTranslation": "Мне нужно посетить перед встречей."
+  },
+  {
+    "english": "fill in",
+    "transcription": "/fɪl ɪn/",
+    "translation": "заполнять; подменять",
+    "example": "I need to fill in before the meeting.",
+    "exampleTranslation": "Мне нужно заполнять перед встречей."
+  },
+  {
+    "english": "fill out",
+    "transcription": "/fɪl aʊt/",
+    "translation": "заполнять форму",
+    "example": "I need to fill out before the meeting.",
+    "exampleTranslation": "Мне нужно заполнять форму перед встречей."
+  },
+  {
+    "english": "fill up",
+    "transcription": "/fɪl ʌp/",
+    "translation": "наполнять",
+    "example": "I need to fill up before the meeting.",
+    "exampleTranslation": "Мне нужно наполнять перед встречей."
+  },
+  {
+    "english": "carry out",
+    "transcription": "/ˈkæri aʊt/",
+    "translation": "выполнять",
+    "example": "I need to carry out before the meeting.",
+    "exampleTranslation": "Мне нужно выполнять перед встречей."
+  },
+  {
+    "english": "carry over",
+    "transcription": "/ˈkæri ˈəʊvə/",
+    "translation": "переносить на следующий период",
+    "example": "I need to carry over before the meeting.",
+    "exampleTranslation": "Мне нужно переносить на следующий период перед встречей."
+  },
+  {
+    "english": "bring along",
+    "transcription": "/brɪŋ əˈlɒŋ/",
+    "translation": "брать с собой",
+    "example": "I need to bring along before the meeting.",
+    "exampleTranslation": "Мне нужно брать с собой перед встречей."
+  },
+  {
+    "english": "hand in",
+    "transcription": "/hænd ɪn/",
+    "translation": "сдавать работу",
+    "example": "I need to hand in before the meeting.",
+    "exampleTranslation": "Мне нужно сдавать работу перед встречей."
+  },
+  {
+    "english": "hand out",
+    "transcription": "/hænd aʊt/",
+    "translation": "раздавать",
+    "example": "I need to hand out before the meeting.",
+    "exampleTranslation": "Мне нужно раздавать перед встречей."
+  },
+  {
+    "english": "hand over",
+    "transcription": "/hænd ˈəʊvə/",
+    "translation": "передавать",
+    "example": "I need to hand over before the meeting.",
+    "exampleTranslation": "Мне нужно передавать перед встречей."
+  },
+  {
+    "english": "hold on",
+    "transcription": "/həʊld ɒn/",
+    "translation": "подождать; держаться",
+    "example": "I need to hold on before the meeting.",
+    "exampleTranslation": "Мне нужно подождать перед встречей."
+  },
+  {
+    "english": "hold up",
+    "transcription": "/həʊld ʌp/",
+    "translation": "задерживать; удерживать",
+    "example": "I need to hold up before the meeting.",
+    "exampleTranslation": "Мне нужно задерживать перед встречей."
+  },
+  {
+    "english": "hold back",
+    "transcription": "/həʊld bæk/",
+    "translation": "сдерживать",
+    "example": "I need to hold back before the meeting.",
+    "exampleTranslation": "Мне нужно сдерживать перед встречей."
+  },
+  {
+    "english": "keep on",
+    "transcription": "/kiːp ɒn/",
+    "translation": "продолжать",
+    "example": "I need to keep on before the meeting.",
+    "exampleTranslation": "Мне нужно продолжать перед встречей."
+  },
+  {
+    "english": "keep up",
+    "transcription": "/kiːp ʌp/",
+    "translation": "не отставать; поддерживать",
+    "example": "I need to keep up before the meeting.",
+    "exampleTranslation": "Мне нужно не отставать перед встречей."
+  },
+  {
+    "english": "keep up with",
+    "transcription": "/kiːp ʌp wɪð/",
+    "translation": "не отставать от",
+    "example": "I need to keep up with before the meeting.",
+    "exampleTranslation": "Мне нужно не отставать от перед встречей."
+  },
+  {
+    "english": "keep away",
+    "transcription": "/kiːp əˈweɪ/",
+    "translation": "держаться подальше",
+    "example": "I need to keep away before the meeting.",
+    "exampleTranslation": "Мне нужно держаться подальше перед встречей."
+  },
+  {
+    "english": "keep out",
+    "transcription": "/kiːp aʊt/",
+    "translation": "не впускать",
+    "example": "I need to keep out before the meeting.",
+    "exampleTranslation": "Мне нужно не впускать перед встречей."
+  },
+  {
+    "english": "make up",
+    "transcription": "/meɪk ʌp/",
+    "translation": "выдумывать; мириться; составлять",
+    "example": "I need to make up before the meeting.",
+    "exampleTranslation": "Мне нужно выдумывать перед встречей."
+  },
+  {
+    "english": "make out",
+    "transcription": "/meɪk aʊt/",
+    "translation": "различать; понимать",
+    "example": "I need to make out before the meeting.",
+    "exampleTranslation": "Мне нужно различать перед встречей."
+  },
+  {
+    "english": "make up for",
+    "transcription": "/meɪk ʌp fɔː/",
+    "translation": "компенсировать",
+    "example": "I need to make up for before the meeting.",
+    "exampleTranslation": "Мне нужно компенсировать перед встречей."
+  },
+  {
+    "english": "make off",
+    "transcription": "/meɪk ɒf/",
+    "translation": "сбежать",
+    "example": "I need to make off before the meeting.",
+    "exampleTranslation": "Мне нужно сбежать перед встречей."
+  },
+  {
+    "english": "pass away",
+    "transcription": "/pɑːs əˈweɪ/",
+    "translation": "умереть",
+    "example": "I need to pass away before the meeting.",
+    "exampleTranslation": "Мне нужно умереть перед встречей."
+  },
+  {
+    "english": "pass out",
+    "transcription": "/pɑːs aʊt/",
+    "translation": "потерять сознание",
+    "example": "I need to pass out before the meeting.",
+    "exampleTranslation": "Мне нужно потерять сознание перед встречей."
+  },
+  {
+    "english": "pass on",
+    "transcription": "/pɑːs ɒn/",
+    "translation": "передавать; скончаться",
+    "example": "I need to pass on before the meeting.",
+    "exampleTranslation": "Мне нужно передавать перед встречей."
+  },
+  {
+    "english": "pay back",
+    "transcription": "/peɪ bæk/",
+    "translation": "возвращать долг",
+    "example": "I need to pay back before the meeting.",
+    "exampleTranslation": "Мне нужно возвращать долг перед встречей."
+  },
+  {
+    "english": "pay off",
+    "transcription": "/peɪ ɒf/",
+    "translation": "окупаться; расплатиться",
+    "example": "I need to pay off before the meeting.",
+    "exampleTranslation": "Мне нужно окупаться перед встречей."
+  },
+  {
+    "english": "point out",
+    "transcription": "/pɔɪnt aʊt/",
+    "translation": "указывать; обращать внимание",
+    "example": "I need to point out before the meeting.",
+    "exampleTranslation": "Мне нужно указывать перед встречей."
+  },
+  {
+    "english": "point to",
+    "transcription": "/pɔɪnt tuː/",
+    "translation": "указывать на",
+    "example": "I need to point to before the meeting.",
+    "exampleTranslation": "Мне нужно указывать на перед встречей."
+  },
+  {
+    "english": "show up",
+    "transcription": "/ʃəʊ ʌp/",
+    "translation": "появляться",
+    "example": "I need to show up before the meeting.",
+    "exampleTranslation": "Мне нужно появляться перед встречей."
+  },
+  {
+    "english": "show off",
+    "transcription": "/ʃəʊ ɒf/",
+    "translation": "хвастаться",
+    "example": "I need to show off before the meeting.",
+    "exampleTranslation": "Мне нужно хвастаться перед встречей."
+  },
+  {
+    "english": "sort out",
+    "transcription": "/sɔːt aʊt/",
+    "translation": "разбираться; улаживать",
+    "example": "I need to sort out before the meeting.",
+    "exampleTranslation": "Мне нужно разбираться перед встречей."
+  },
+  {
+    "english": "deal with",
+    "transcription": "/diːl wɪð/",
+    "translation": "иметь дело; справляться",
+    "example": "I need to deal with before the meeting.",
+    "exampleTranslation": "Мне нужно иметь дело перед встречей."
+  },
+  {
+    "english": "cope with",
+    "transcription": "/kəʊp wɪð/",
+    "translation": "справляться с",
+    "example": "I need to cope with before the meeting.",
+    "exampleTranslation": "Мне нужно справляться с перед встречей."
+  },
+  {
+    "english": "depend on",
+    "transcription": "/dɪˈpend ɒn/",
+    "translation": "зависеть от",
+    "example": "I need to depend on before the meeting.",
+    "exampleTranslation": "Мне нужно зависеть от перед встречей."
+  },
+  {
+    "english": "believe in",
+    "transcription": "/bɪˈliːv ɪn/",
+    "translation": "верить в",
+    "example": "I need to believe in before the meeting.",
+    "exampleTranslation": "Мне нужно верить в перед встречей."
+  },
+  {
+    "english": "care about",
+    "transcription": "/keə əˈbaʊt/",
+    "translation": "заботиться; считать важным",
+    "example": "I need to care about before the meeting.",
+    "exampleTranslation": "Мне нужно заботиться перед встречей."
+  },
+  {
+    "english": "care for",
+    "transcription": "/keə fɔː/",
+    "translation": "заботиться о; любить",
+    "example": "I need to care for before the meeting.",
+    "exampleTranslation": "Мне нужно заботиться о перед встречей."
+  },
+  {
+    "english": "agree with",
+    "transcription": "/əˈɡriː wɪð/",
+    "translation": "соглашаться с",
+    "example": "I need to agree with before the meeting.",
+    "exampleTranslation": "Мне нужно соглашаться с перед встречей."
+  },
+  {
+    "english": "agree on",
+    "transcription": "/əˈɡriː ɒn/",
+    "translation": "договориться о",
+    "example": "I need to agree on before the meeting.",
+    "exampleTranslation": "Мне нужно договориться о перед встречей."
+  },
+  {
+    "english": "apologize for",
+    "transcription": "/əˈpɒlədʒaɪz fɔː/",
+    "translation": "извиняться за",
+    "example": "I need to apologize for before the meeting.",
+    "exampleTranslation": "Мне нужно извиняться за перед встречей."
+  },
+  {
+    "english": "apply for",
+    "transcription": "/əˈplaɪ fɔː/",
+    "translation": "подавать заявление на",
+    "example": "I need to apply for before the meeting.",
+    "exampleTranslation": "Мне нужно подавать заявление на перед встречей."
+  },
+  {
+    "english": "ask for",
+    "transcription": "/ɑːsk fɔː/",
+    "translation": "просить",
+    "example": "I need to ask for before the meeting.",
+    "exampleTranslation": "Мне нужно просить перед встречей."
+  },
+  {
+    "english": "belong to",
+    "transcription": "/bɪˈlɒŋ tuː/",
+    "translation": "принадлежать",
+    "example": "I need to belong to before the meeting.",
+    "exampleTranslation": "Мне нужно принадлежать перед встречей."
+  },
+  {
+    "english": "consist of",
+    "transcription": "/kənˈsɪst əv/",
+    "translation": "состоять из",
+    "example": "I need to consist of before the meeting.",
+    "exampleTranslation": "Мне нужно состоять из перед встречей."
+  },
+  {
+    "english": "focus on",
+    "transcription": "/ˈfəʊkəs ɒn/",
+    "translation": "сосредоточиться на",
+    "example": "I need to focus on before the meeting.",
+    "exampleTranslation": "Мне нужно сосредоточиться на перед встречей."
+  },
+  {
+    "english": "hear from",
+    "transcription": "/hɪə frɒm/",
+    "translation": "получать известия от",
+    "example": "I need to hear from before the meeting.",
+    "exampleTranslation": "Мне нужно получать известия от перед встречей."
+  },
+  {
+    "english": "hear about",
+    "transcription": "/hɪə əˈbaʊt/",
+    "translation": "узнавать о",
+    "example": "I need to hear about before the meeting.",
+    "exampleTranslation": "Мне нужно узнавать о перед встречей."
+  },
+  {
+    "english": "insist on",
+    "transcription": "/ɪnˈsɪst ɒn/",
+    "translation": "настаивать на",
+    "example": "I need to insist on before the meeting.",
+    "exampleTranslation": "Мне нужно настаивать на перед встречей."
+  },
+  {
+    "english": "laugh at",
+    "transcription": "/lɑːf æt/",
+    "translation": "смеяться над",
+    "example": "I need to laugh at before the meeting.",
+    "exampleTranslation": "Мне нужно смеяться над перед встречей."
+  },
+  {
+    "english": "listen to",
+    "transcription": "/ˈlɪsən tuː/",
+    "translation": "слушать",
+    "example": "I need to listen to before the meeting.",
+    "exampleTranslation": "Мне нужно слушать перед встречей."
+  },
+  {
+    "english": "rely on",
+    "transcription": "/rɪˈlaɪ ɒn/",
+    "translation": "полагаться на",
+    "example": "I need to rely on before the meeting.",
+    "exampleTranslation": "Мне нужно полагаться на перед встречей."
+  },
+  {
+    "english": "result in",
+    "transcription": "/rɪˈzʌlt ɪn/",
+    "translation": "приводить к",
+    "example": "I need to result in before the meeting.",
+    "exampleTranslation": "Мне нужно приводить к перед встречей."
+  },
+  {
+    "english": "result from",
+    "transcription": "/rɪˈzʌlt frɒm/",
+    "translation": "быть результатом",
+    "example": "I need to result from before the meeting.",
+    "exampleTranslation": "Мне нужно быть результатом перед встречей."
+  },
+  {
+    "english": "suffer from",
+    "transcription": "/ˈsʌfə frɒm/",
+    "translation": "страдать от",
+    "example": "I need to suffer from before the meeting.",
+    "exampleTranslation": "Мне нужно страдать от перед встречей."
+  },
+  {
+    "english": "think about",
+    "transcription": "/θɪŋk əˈbaʊt/",
+    "translation": "думать о",
+    "example": "I need to think about before the meeting.",
+    "exampleTranslation": "Мне нужно думать о перед встречей."
+  },
+  {
+    "english": "think over",
+    "transcription": "/θɪŋk ˈəʊvə/",
+    "translation": "обдумывать",
+    "example": "I need to think over before the meeting.",
+    "exampleTranslation": "Мне нужно обдумывать перед встречей."
+  },
+  {
+    "english": "wait for",
+    "transcription": "/weɪt fɔː/",
+    "translation": "ждать",
+    "example": "I need to wait for before the meeting.",
+    "exampleTranslation": "Мне нужно ждать перед встречей."
+  },
+  {
+    "english": "write down",
+    "transcription": "/raɪt daʊn/",
+    "translation": "записывать",
+    "example": "I need to write down before the meeting.",
+    "exampleTranslation": "Мне нужно записывать перед встречей."
+  },
+  {
+    "english": "cut down on",
+    "transcription": "/kʌt daʊn ɒn/",
+    "translation": "сокращать потребление",
+    "example": "I need to cut down on before the meeting.",
+    "exampleTranslation": "Мне нужно сокращать потребление перед встречей."
+  },
+  {
+    "english": "cut off",
+    "transcription": "/kʌt ɒf/",
+    "translation": "отключать; отрезать",
+    "example": "I need to cut off before the meeting.",
+    "exampleTranslation": "Мне нужно отключать перед встречей."
+  },
+  {
+    "english": "cut out",
+    "transcription": "/kʌt aʊt/",
+    "translation": "вырезать; исключать",
+    "example": "I need to cut out before the meeting.",
+    "exampleTranslation": "Мне нужно вырезать перед встречей."
+  },
+  {
+    "english": "fall apart",
+    "transcription": "/fɔːl əˈpɑːt/",
+    "translation": "разваливаться",
+    "example": "I need to fall apart before the meeting.",
+    "exampleTranslation": "Мне нужно разваливаться перед встречей."
+  },
+  {
+    "english": "fall behind",
+    "transcription": "/fɔːl bɪˈhaɪnd/",
+    "translation": "отставать",
+    "example": "I need to fall behind before the meeting.",
+    "exampleTranslation": "Мне нужно отставать перед встречей."
+  },
+  {
+    "english": "fall for",
+    "transcription": "/fɔːl fɔː/",
+    "translation": "влюбиться; попасться на уловку",
+    "example": "I need to fall for before the meeting.",
+    "exampleTranslation": "Мне нужно влюбиться перед встречей."
+  },
+  {
+    "english": "fall out",
+    "transcription": "/fɔːl aʊt/",
+    "translation": "ссориться",
+    "example": "I need to fall out before the meeting.",
+    "exampleTranslation": "Мне нужно ссориться перед встречей."
+  },
+  {
+    "english": "fall down",
+    "transcription": "/fɔːl daʊn/",
+    "translation": "падать",
+    "example": "I need to fall down before the meeting.",
+    "exampleTranslation": "Мне нужно падать перед встречей."
+  },
+  {
+    "english": "end up",
+    "transcription": "/end ʌp/",
+    "translation": "в итоге оказаться",
+    "example": "I need to end up before the meeting.",
+    "exampleTranslation": "Мне нужно в итоге оказаться перед встречей."
+  },
+  {
+    "english": "grow up",
+    "transcription": "/ɡrəʊ ʌp/",
+    "translation": "взрослеть",
+    "example": "I need to grow up before the meeting.",
+    "exampleTranslation": "Мне нужно взрослеть перед встречей."
+  },
+  {
+    "english": "slow down",
+    "transcription": "/sləʊ daʊn/",
+    "translation": "замедляться",
+    "example": "I need to slow down before the meeting.",
+    "exampleTranslation": "Мне нужно замедляться перед встречей."
+  },
+  {
+    "english": "calm down",
+    "transcription": "/kɑːm daʊn/",
+    "translation": "успокаиваться",
+    "example": "I need to calm down before the meeting.",
+    "exampleTranslation": "Мне нужно успокаиваться перед встречей."
+  },
+  {
+    "english": "cheer up",
+    "transcription": "/tʃɪə ʌp/",
+    "translation": "взбодриться; подбодрить",
+    "example": "I need to cheer up before the meeting.",
+    "exampleTranslation": "Мне нужно взбодриться перед встречей."
+  },
+  {
+    "english": "clear up",
+    "transcription": "/klɪə ʌp/",
+    "translation": "проясняться; убирать",
+    "example": "I need to clear up before the meeting.",
+    "exampleTranslation": "Мне нужно проясняться перед встречей."
+  },
+  {
+    "english": "dress up",
+    "transcription": "/dres ʌp/",
+    "translation": "наряжаться",
+    "example": "I need to dress up before the meeting.",
+    "exampleTranslation": "Мне нужно наряжаться перед встречей."
+  },
+  {
+    "english": "eat out",
+    "transcription": "/iːt aʊt/",
+    "translation": "есть вне дома",
+    "example": "I need to eat out before the meeting.",
+    "exampleTranslation": "Мне нужно есть вне дома перед встречей."
+  },
+  {
+    "english": "sleep in",
+    "transcription": "/sliːp ɪn/",
+    "translation": "долго спать",
+    "example": "I need to sleep in before the meeting.",
+    "exampleTranslation": "Мне нужно долго спать перед встречей."
+  },
+  {
+    "english": "stay up",
+    "transcription": "/steɪ ʌp/",
+    "translation": "не ложиться спать",
+    "example": "I need to stay up before the meeting.",
+    "exampleTranslation": "Мне нужно не ложиться спать перед встречей."
+  },
+  {
+    "english": "wake up",
+    "transcription": "/weɪk ʌp/",
+    "translation": "просыпаться",
+    "example": "I need to wake up before the meeting.",
+    "exampleTranslation": "Мне нужно просыпаться перед встречей."
+  },
+  {
+    "english": "move in",
+    "transcription": "/muːv ɪn/",
+    "translation": "въезжать",
+    "example": "I need to move in before the meeting.",
+    "exampleTranslation": "Мне нужно въезжать перед встречей."
+  }
+]

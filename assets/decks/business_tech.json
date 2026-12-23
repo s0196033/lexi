@@ -1,0 +1,821 @@
+[
+  {
+    "english": "business",
+    "transcription": "/ˈbɪznəs/",
+    "translation": "бизнес; дело",
+    "example": "She works in business.",
+    "exampleTranslation": "Она работает в бизнесе."
+  },
+  {
+    "english": "company",
+    "transcription": "/ˈkʌmpəni/",
+    "translation": "компания",
+    "example": "I use the word “company” in everyday English.",
+    "exampleTranslation": "Я использую слово «company» в повседневном английском."
+  },
+  {
+    "english": "organization",
+    "transcription": "/ˌɔːɡənaɪˈzeɪʃən/",
+    "translation": "организация",
+    "example": "I use the word “organization” in everyday English.",
+    "exampleTranslation": "Я использую слово «organization» в повседневном английском."
+  },
+  {
+    "english": "employee",
+    "transcription": "/ɪmˈplɔɪiː/",
+    "translation": "сотрудник",
+    "example": "I use the word “employee” in everyday English.",
+    "exampleTranslation": "Я использую слово «employee» в повседневном английском."
+  },
+  {
+    "english": "employer",
+    "transcription": "/ɪmˈplɔɪə/",
+    "translation": "работодатель",
+    "example": "I use the word “employer” in everyday English.",
+    "exampleTranslation": "Я использую слово «employer» в повседневном английском."
+  },
+  {
+    "english": "colleague",
+    "transcription": "/ˈkɒliːɡ/",
+    "translation": "коллега",
+    "example": "I use the word “colleague” in everyday English.",
+    "exampleTranslation": "Я использую слово «colleague» в повседневном английском."
+  },
+  {
+    "english": "manager",
+    "transcription": "/ˈmænɪdʒə/",
+    "translation": "руководитель; менеджер",
+    "example": "I use the word “manager” in everyday English.",
+    "exampleTranslation": "Я использую слово «manager» в повседневном английском."
+  },
+  {
+    "english": "management",
+    "transcription": "/ˈmænɪdʒmənt/",
+    "translation": "управление; руководство",
+    "example": "I use the word “management” in everyday English.",
+    "exampleTranslation": "Я использую слово «management» в повседневном английском."
+  },
+  {
+    "english": "department",
+    "transcription": "/dɪˈpɑːtmənt/",
+    "translation": "отдел",
+    "example": "I use the word “department” in everyday English.",
+    "exampleTranslation": "Я использую слово «department» в повседневном английском."
+  },
+  {
+    "english": "team",
+    "transcription": "/tiːm/",
+    "translation": "команда",
+    "example": "I use the word “team” in everyday English.",
+    "exampleTranslation": "Я использую слово «team» в повседневном английском."
+  },
+  {
+    "english": "client",
+    "transcription": "/ˈklaɪənt/",
+    "translation": "клиент",
+    "example": "I use the word “client” in everyday English.",
+    "exampleTranslation": "Я использую слово «client» в повседневном английском."
+  },
+  {
+    "english": "customer",
+    "transcription": "/ˈkʌstəmə/",
+    "translation": "покупатель; клиент",
+    "example": "I use the word “customer” in everyday English.",
+    "exampleTranslation": "Я использую слово «customer» в повседневном английском."
+  },
+  {
+    "english": "supplier",
+    "transcription": "/səˈplaɪə/",
+    "translation": "поставщик",
+    "example": "I use the word “supplier” in everyday English.",
+    "exampleTranslation": "Я использую слово «supplier» в повседневном английском."
+  },
+  {
+    "english": "partner",
+    "transcription": "/ˈpɑːtnə/",
+    "translation": "партнёр",
+    "example": "I use the word “partner” in everyday English.",
+    "exampleTranslation": "Я использую слово «partner» в повседневном английском."
+  },
+  {
+    "english": "meeting",
+    "transcription": "/ˈmiːtɪŋ/",
+    "translation": "встреча; совещание",
+    "example": "I use the word “meeting” in everyday English.",
+    "exampleTranslation": "Я использую слово «meeting» в повседневном английском."
+  },
+  {
+    "english": "appointment",
+    "transcription": "/əˈpɔɪntmənt/",
+    "translation": "встреча; назначенное время",
+    "example": "I use the word “appointment” in everyday English.",
+    "exampleTranslation": "Я использую слово «appointment» в повседневном английском."
+  },
+  {
+    "english": "schedule",
+    "transcription": "/ˈʃedjuːl/",
+    "translation": "расписание; график",
+    "example": "I use the word “schedule” in everyday English.",
+    "exampleTranslation": "Я использую слово «schedule» в повседневном английском."
+  },
+  {
+    "english": "deadline",
+    "transcription": "/ˈdedlaɪn/",
+    "translation": "крайний срок",
+    "example": "I use the word “deadline” in everyday English.",
+    "exampleTranslation": "Я использую слово «deadline» в повседневном английском."
+  },
+  {
+    "english": "task",
+    "transcription": "/tɑːsk/",
+    "translation": "задача",
+    "example": "I use the word “task” in everyday English.",
+    "exampleTranslation": "Я использую слово «task» в повседневном английском."
+  },
+  {
+    "english": "project",
+    "transcription": "/ˈprɒdʒekt/",
+    "translation": "проект",
+    "example": "We started a new project.",
+    "exampleTranslation": "Мы начали новый проект."
+  },
+  {
+    "english": "goal",
+    "transcription": "/ɡəʊl/",
+    "translation": "цель",
+    "example": "I use the word “goal” in everyday English.",
+    "exampleTranslation": "Я использую слово «goal» в повседневном английском."
+  },
+  {
+    "english": "plan",
+    "transcription": "/plæn/",
+    "translation": "план; планировать",
+    "example": "I use the word “plan” in everyday English.",
+    "exampleTranslation": "Я использую слово «plan» в повседневном английском."
+  },
+  {
+    "english": "strategy",
+    "transcription": "/ˈstrætədʒi/",
+    "translation": "стратегия",
+    "example": "I use the word “strategy” in everyday English.",
+    "exampleTranslation": "Я использую слово «strategy» в повседневном английском."
+  },
+  {
+    "english": "decision",
+    "transcription": "/dɪˈsɪʒən/",
+    "translation": "решение",
+    "example": "I use the word “decision” in everyday English.",
+    "exampleTranslation": "Я использую слово «decision» в повседневном английском."
+  },
+  {
+    "english": "agreement",
+    "transcription": "/əˈɡriːmənt/",
+    "translation": "соглашение",
+    "example": "I use the word “agreement” in everyday English.",
+    "exampleTranslation": "Я использую слово «agreement» в повседневном английском."
+  },
+  {
+    "english": "contract",
+    "transcription": "/ˈkɒntrækt/",
+    "translation": "контракт; договор",
+    "example": "I use the word “contract” in everyday English.",
+    "exampleTranslation": "Я использую слово «contract» в повседневном английском."
+  },
+  {
+    "english": "negotiate",
+    "transcription": "/nɪˈɡəʊʃieɪt/",
+    "translation": "вести переговоры",
+    "example": "I use the word “negotiate” in everyday English.",
+    "exampleTranslation": "Я использую слово «negotiate» в повседневном английском."
+  },
+  {
+    "english": "proposal",
+    "transcription": "/prəˈpəʊzəl/",
+    "translation": "предложение",
+    "example": "I use the word “proposal” in everyday English.",
+    "exampleTranslation": "Я использую слово «proposal» в повседневном английском."
+  },
+  {
+    "english": "offer",
+    "transcription": "/ˈɒfə/",
+    "translation": "предложение; предлагать",
+    "example": "I use the word “offer” in everyday English.",
+    "exampleTranslation": "Я использую слово «offer» в повседневном английском."
+  },
+  {
+    "english": "salary",
+    "transcription": "/ˈsæləri/",
+    "translation": "зарплата",
+    "example": "I use the word “salary” in everyday English.",
+    "exampleTranslation": "Я использую слово «salary» в повседневном английском."
+  },
+  {
+    "english": "wage",
+    "transcription": "/weɪdʒ/",
+    "translation": "оплата труда",
+    "example": "I use the word “wage” in everyday English.",
+    "exampleTranslation": "Я использую слово «wage» в повседневном английском."
+  },
+  {
+    "english": "income",
+    "transcription": "/ˈɪnkʌm/",
+    "translation": "доход",
+    "example": "I use the word “income” in everyday English.",
+    "exampleTranslation": "Я использую слово «income» в повседневном английском."
+  },
+  {
+    "english": "expense",
+    "transcription": "/ɪkˈspens/",
+    "translation": "расход",
+    "example": "I use the word “expense” in everyday English.",
+    "exampleTranslation": "Я использую слово «expense» в повседневном английском."
+  },
+  {
+    "english": "budget",
+    "transcription": "/ˈbʌdʒɪt/",
+    "translation": "бюджет",
+    "example": "I use the word “budget” in everyday English.",
+    "exampleTranslation": "Я использую слово «budget» в повседневном английском."
+  },
+  {
+    "english": "profit",
+    "transcription": "/ˈprɒfɪt/",
+    "translation": "прибыль",
+    "example": "I use the word “profit” in everyday English.",
+    "exampleTranslation": "Я использую слово «profit» в повседневном английском."
+  },
+  {
+    "english": "loss",
+    "transcription": "/lɒs/",
+    "translation": "убыток; потеря",
+    "example": "I use the word “loss” in everyday English.",
+    "exampleTranslation": "Я использую слово «loss» в повседневном английском."
+  },
+  {
+    "english": "revenue",
+    "transcription": "/ˈrevənjuː/",
+    "translation": "выручка; доход",
+    "example": "I use the word “revenue” in everyday English.",
+    "exampleTranslation": "Я использую слово «revenue» в повседневном английском."
+  },
+  {
+    "english": "cost",
+    "transcription": "/kɒst/",
+    "translation": "стоимость; затраты",
+    "example": "I use the word “cost” in everyday English.",
+    "exampleTranslation": "Я использую слово «cost» в повседневном английском."
+  },
+  {
+    "english": "price",
+    "transcription": "/praɪs/",
+    "translation": "цена",
+    "example": "I use the word “price” in everyday English.",
+    "exampleTranslation": "Я использую слово «price» в повседневном английском."
+  },
+  {
+    "english": "value",
+    "transcription": "/ˈvæljuː/",
+    "translation": "ценность; стоимость",
+    "example": "I use the word “value” in everyday English.",
+    "exampleTranslation": "Я использую слово «value» в повседневном английском."
+  },
+  {
+    "english": "market",
+    "transcription": "/ˈmɑːkɪt/",
+    "translation": "рынок",
+    "example": "I use the word “market” in everyday English.",
+    "exampleTranslation": "Я использую слово «market» в повседневном английском."
+  },
+  {
+    "english": "industry",
+    "transcription": "/ˈɪndəstri/",
+    "translation": "отрасль; промышленность",
+    "example": "I use the word “industry” in everyday English.",
+    "exampleTranslation": "Я использую слово «industry» в повседневном английском."
+  },
+  {
+    "english": "competition",
+    "transcription": "/ˌkɒmpəˈtɪʃən/",
+    "translation": "конкуренция",
+    "example": "I use the word “competition” in everyday English.",
+    "exampleTranslation": "Я использую слово «competition» в повседневном английском."
+  },
+  {
+    "english": "competitor",
+    "transcription": "/kəmˈpetɪtə/",
+    "translation": "конкурент",
+    "example": "I use the word “competitor” in everyday English.",
+    "exampleTranslation": "Я использую слово «competitor» в повседневном английском."
+  },
+  {
+    "english": "sale",
+    "transcription": "/seɪl/",
+    "translation": "продажа; распродажа",
+    "example": "I use the word “sale” in everyday English.",
+    "exampleTranslation": "Я использую слово «sale» в повседневном английском."
+  },
+  {
+    "english": "purchase",
+    "transcription": "/ˈpɜːtʃəs/",
+    "translation": "покупка; покупать",
+    "example": "I use the word “purchase” in everyday English.",
+    "exampleTranslation": "Я использую слово «purchase» в повседневном английском."
+  },
+  {
+    "english": "order",
+    "transcription": "/ˈɔːdə/",
+    "translation": "заказ; заказывать",
+    "example": "I use the word “order” in everyday English.",
+    "exampleTranslation": "Я использую слово «order» в повседневном английском."
+  },
+  {
+    "english": "invoice",
+    "transcription": "/ˈɪnvɔɪs/",
+    "translation": "счёт на оплату",
+    "example": "I use the word “invoice” in everyday English.",
+    "exampleTranslation": "Я использую слово «invoice» в повседневном английском."
+  },
+  {
+    "english": "payment",
+    "transcription": "/ˈpeɪmənt/",
+    "translation": "платёж",
+    "example": "I use the word “payment” in everyday English.",
+    "exampleTranslation": "Я использую слово «payment» в повседневном английском."
+  },
+  {
+    "english": "account",
+    "transcription": "/əˈkaʊnt/",
+    "translation": "счёт; аккаунт",
+    "example": "I use the word “account” in everyday English.",
+    "exampleTranslation": "Я использую слово «account» в повседневном английском."
+  },
+  {
+    "english": "bank",
+    "transcription": "/bæŋk/",
+    "translation": "банк",
+    "example": "I use the word “bank” in everyday English.",
+    "exampleTranslation": "Я использую слово «bank» в повседневном английском."
+  },
+  {
+    "english": "investment",
+    "transcription": "/ɪnˈvestmənt/",
+    "translation": "инвестиция",
+    "example": "I use the word “investment” in everyday English.",
+    "exampleTranslation": "Я использую слово «investment» в повседневном английском."
+  },
+  {
+    "english": "risk",
+    "transcription": "/rɪsk/",
+    "translation": "риск",
+    "example": "I use the word “risk” in everyday English.",
+    "exampleTranslation": "Я использую слово «risk» в повседневном английском."
+  },
+  {
+    "english": "resource",
+    "transcription": "/rɪˈsɔːs/",
+    "translation": "ресурс",
+    "example": "I use the word “resource” in everyday English.",
+    "exampleTranslation": "Я использую слово «resource» в повседневном английском."
+  },
+  {
+    "english": "performance",
+    "transcription": "/pəˈfɔːməns/",
+    "translation": "результативность; производительность",
+    "example": "I use the word “performance” in everyday English.",
+    "exampleTranslation": "Я использую слово «performance» в повседневном английском."
+  },
+  {
+    "english": "report",
+    "transcription": "/rɪˈpɔːt/",
+    "translation": "отчёт; докладывать",
+    "example": "I use the word “report” in everyday English.",
+    "exampleTranslation": "Я использую слово «report» в повседневном английском."
+  },
+  {
+    "english": "analysis",
+    "transcription": "/əˈnæləsɪs/",
+    "translation": "анализ",
+    "example": "I use the word “analysis” in everyday English.",
+    "exampleTranslation": "Я использую слово «analysis» в повседневном английском."
+  },
+  {
+    "english": "research",
+    "transcription": "/rɪˈsɜːtʃ/",
+    "translation": "исследование",
+    "example": "I use the word “research” in everyday English.",
+    "exampleTranslation": "Я использую слово «research» в повседневном английском."
+  },
+  {
+    "english": "data",
+    "transcription": "/ˈdeɪtə/",
+    "translation": "данные",
+    "example": "I use the word “data” in everyday English.",
+    "exampleTranslation": "Я использую слово «data» в повседневном английском."
+  },
+  {
+    "english": "information",
+    "transcription": "/ˌɪnfəˈmeɪʃən/",
+    "translation": "информация",
+    "example": "I use the word “information” in everyday English.",
+    "exampleTranslation": "Я использую слово «information» в повседневном английском."
+  },
+  {
+    "english": "software",
+    "transcription": "/ˈsɒftweə/",
+    "translation": "программное обеспечение",
+    "example": "I use the word “software” in everyday English.",
+    "exampleTranslation": "Я использую слово «software» в повседневном английском."
+  },
+  {
+    "english": "hardware",
+    "transcription": "/ˈhɑːdweə/",
+    "translation": "аппаратное обеспечение",
+    "example": "I use the word “hardware” in everyday English.",
+    "exampleTranslation": "Я использую слово «hardware» в повседневном английском."
+  },
+  {
+    "english": "computer",
+    "transcription": "/kəmˈpjuːtə/",
+    "translation": "компьютер",
+    "example": "My computer is new.",
+    "exampleTranslation": "Мой компьютер новый."
+  },
+  {
+    "english": "laptop",
+    "transcription": "/ˈlæptɒp/",
+    "translation": "ноутбук",
+    "example": "I use the word “laptop” in everyday English.",
+    "exampleTranslation": "Я использую слово «laptop» в повседневном английском."
+  },
+  {
+    "english": "device",
+    "transcription": "/dɪˈvaɪs/",
+    "translation": "устройство",
+    "example": "I use the word “device” in everyday English.",
+    "exampleTranslation": "Я использую слово «device» в повседневном английском."
+  },
+  {
+    "english": "system",
+    "transcription": "/ˈsɪstəm/",
+    "translation": "система",
+    "example": "I use the word “system” in everyday English.",
+    "exampleTranslation": "Я использую слово «system» в повседневном английском."
+  },
+  {
+    "english": "network",
+    "transcription": "/ˈnetwɜːk/",
+    "translation": "сеть",
+    "example": "I use the word “network” in everyday English.",
+    "exampleTranslation": "Я использую слово «network» в повседневном английском."
+  },
+  {
+    "english": "server",
+    "transcription": "/ˈsɜːvə/",
+    "translation": "сервер",
+    "example": "I use the word “server” in everyday English.",
+    "exampleTranslation": "Я использую слово «server» в повседневном английском."
+  },
+  {
+    "english": "database",
+    "transcription": "/ˈdeɪtəbeɪs/",
+    "translation": "база данных",
+    "example": "I use the word “database” in everyday English.",
+    "exampleTranslation": "Я использую слово «database» в повседневном английском."
+  },
+  {
+    "english": "application",
+    "transcription": "/ˌæplɪˈkeɪʃən/",
+    "translation": "приложение",
+    "example": "I use the word “application” in everyday English.",
+    "exampleTranslation": "Я использую слово «application» в повседневном английском."
+  },
+  {
+    "english": "program",
+    "transcription": "/ˈprəʊɡræm/",
+    "translation": "программа",
+    "example": "I use the word “program” in everyday English.",
+    "exampleTranslation": "Я использую слово «program» в повседневном английском."
+  },
+  {
+    "english": "developer",
+    "transcription": "/dɪˈveləpə/",
+    "translation": "разработчик",
+    "example": "I use the word “developer” in everyday English.",
+    "exampleTranslation": "Я использую слово «developer» в повседневном английском."
+  },
+  {
+    "english": "programmer",
+    "transcription": "/ˈprəʊɡræmə/",
+    "translation": "программист",
+    "example": "I use the word “programmer” in everyday English.",
+    "exampleTranslation": "Я использую слово «programmer» в повседневном английском."
+  },
+  {
+    "english": "code",
+    "transcription": "/kəʊd/",
+    "translation": "код; программировать",
+    "example": "I use the word “code” in everyday English.",
+    "exampleTranslation": "Я использую слово «code» в повседневном английском."
+  },
+  {
+    "english": "coding",
+    "transcription": "/ˈkəʊdɪŋ/",
+    "translation": "программирование",
+    "example": "I use the word “coding” in everyday English.",
+    "exampleTranslation": "Я использую слово «coding» в повседневном английском."
+  },
+  {
+    "english": "algorithm",
+    "transcription": "/ˈælɡərɪðəm/",
+    "translation": "алгоритм",
+    "example": "I use the word “algorithm” in everyday English.",
+    "exampleTranslation": "Я использую слово «algorithm» в повседневном английском."
+  },
+  {
+    "english": "function",
+    "transcription": "/ˈfʌŋkʃən/",
+    "translation": "функция",
+    "example": "I use the word “function” in everyday English.",
+    "exampleTranslation": "Я использую слово «function» в повседневном английском."
+  },
+  {
+    "english": "feature",
+    "transcription": "/ˈfiːtʃə/",
+    "translation": "функция; особенность",
+    "example": "I use the word “feature” in everyday English.",
+    "exampleTranslation": "Я использую слово «feature» в повседневном английском."
+  },
+  {
+    "english": "interface",
+    "transcription": "/ˈɪntəfeɪs/",
+    "translation": "интерфейс",
+    "example": "I use the word “interface” in everyday English.",
+    "exampleTranslation": "Я использую слово «interface» в повседневном английском."
+  },
+  {
+    "english": "user",
+    "transcription": "/ˈjuːzə/",
+    "translation": "пользователь",
+    "example": "I use the word “user” in everyday English.",
+    "exampleTranslation": "Я использую слово «user» в повседневном английском."
+  },
+  {
+    "english": "password",
+    "transcription": "/ˈpɑːswɜːd/",
+    "translation": "пароль",
+    "example": "I use the word “password” in everyday English.",
+    "exampleTranslation": "Я использую слово «password» в повседневном английском."
+  },
+  {
+    "english": "security",
+    "transcription": "/sɪˈkjʊərəti/",
+    "translation": "безопасность",
+    "example": "I use the word “security” in everyday English.",
+    "exampleTranslation": "Я использую слово «security» в повседневном английском."
+  },
+  {
+    "english": "privacy",
+    "transcription": "/ˈprɪvəsi/",
+    "translation": "конфиденциальность",
+    "example": "I use the word “privacy” in everyday English.",
+    "exampleTranslation": "Я использую слово «privacy» в повседневном английском."
+  },
+  {
+    "english": "update",
+    "transcription": "/ˈʌpdeɪt/",
+    "translation": "обновление; обновлять",
+    "example": "I use the word “update” in everyday English.",
+    "exampleTranslation": "Я использую слово «update» в повседневном английском."
+  },
+  {
+    "english": "version",
+    "transcription": "/ˈvɜːʒən/",
+    "translation": "версия",
+    "example": "I use the word “version” in everyday English.",
+    "exampleTranslation": "Я использую слово «version» в повседневном английском."
+  },
+  {
+    "english": "bug",
+    "transcription": "/bʌɡ/",
+    "translation": "ошибка в программе",
+    "example": "I use the word “bug” in everyday English.",
+    "exampleTranslation": "Я использую слово «bug» в повседневном английском."
+  },
+  {
+    "english": "error",
+    "transcription": "/ˈerə/",
+    "translation": "ошибка",
+    "example": "I use the word “error” in everyday English.",
+    "exampleTranslation": "Я использую слово «error» в повседневном английском."
+  },
+  {
+    "english": "backup",
+    "transcription": "/ˈbækʌp/",
+    "translation": "резервная копия",
+    "example": "I use the word “backup” in everyday English.",
+    "exampleTranslation": "Я использую слово «backup» в повседневном английском."
+  },
+  {
+    "english": "cloud",
+    "transcription": "/klaʊd/",
+    "translation": "облако",
+    "example": "I use the word “cloud” in everyday English.",
+    "exampleTranslation": "Я использую слово «cloud» в повседневном английском."
+  },
+  {
+    "english": "online",
+    "transcription": "/ˌɒnˈlaɪn/",
+    "translation": "в сети; онлайн",
+    "example": "I use the word “online” in everyday English.",
+    "exampleTranslation": "Я использую слово «online» в повседневном английском."
+  },
+  {
+    "english": "offline",
+    "transcription": "/ˌɒfˈlaɪn/",
+    "translation": "не в сети; офлайн",
+    "example": "I use the word “offline” in everyday English.",
+    "exampleTranslation": "Я использую слово «offline» в повседневном английском."
+  },
+  {
+    "english": "website",
+    "transcription": "/ˈwebsaɪt/",
+    "translation": "веб-сайт",
+    "example": "I use the word “website” in everyday English.",
+    "exampleTranslation": "Я использую слово «website» в повседневном английском."
+  },
+  {
+    "english": "browser",
+    "transcription": "/ˈbraʊzə/",
+    "translation": "браузер",
+    "example": "I use the word “browser” in everyday English.",
+    "exampleTranslation": "Я использую слово «browser» в повседневном английском."
+  },
+  {
+    "english": "search engine",
+    "transcription": "/ˈsɜːtʃ ˌendʒɪn/",
+    "translation": "поисковая система",
+    "example": "I need to search engine before the meeting.",
+    "exampleTranslation": "Мне нужно поисковая система перед встречей."
+  },
+  {
+    "english": "email",
+    "transcription": "/ˈiːmeɪl/",
+    "translation": "электронная почта",
+    "example": "I use the word “email” in everyday English.",
+    "exampleTranslation": "Я использую слово «email» в повседневном английском."
+  },
+  {
+    "english": "attachment",
+    "transcription": "/əˈtætʃmənt/",
+    "translation": "вложение",
+    "example": "I use the word “attachment” in everyday English.",
+    "exampleTranslation": "Я использую слово «attachment» в повседневном английском."
+  },
+  {
+    "english": "download",
+    "transcription": "/ˌdaʊnˈləʊd/",
+    "translation": "скачивать",
+    "example": "I use the word “download” in everyday English.",
+    "exampleTranslation": "Я использую слово «download» в повседневном английском."
+  },
+  {
+    "english": "upload",
+    "transcription": "/ˌʌpˈləʊd/",
+    "translation": "загружать",
+    "example": "I use the word “upload” in everyday English.",
+    "exampleTranslation": "Я использую слово «upload» в повседневном английском."
+  },
+  {
+    "english": "install",
+    "transcription": "/ɪnˈstɔːl/",
+    "translation": "устанавливать",
+    "example": "I use the word “install” in everyday English.",
+    "exampleTranslation": "Я использую слово «install» в повседневном английском."
+  },
+  {
+    "english": "launch",
+    "transcription": "/lɔːntʃ/",
+    "translation": "запускать",
+    "example": "I use the word “launch” in everyday English.",
+    "exampleTranslation": "Я использую слово «launch» в повседневном английском."
+  },
+  {
+    "english": "support",
+    "transcription": "/səˈpɔːt/",
+    "translation": "поддержка; поддерживать",
+    "example": "I use the word “support” in everyday English.",
+    "exampleTranslation": "Я использую слово «support» в повседневном английском."
+  },
+  {
+    "english": "technical",
+    "transcription": "/ˈteknɪkəl/",
+    "translation": "технический",
+    "example": "I use the word “technical” in everyday English.",
+    "exampleTranslation": "Я использую слово «technical» в повседневном английском."
+  },
+  {
+    "english": "digital",
+    "transcription": "/ˈdɪdʒɪtəl/",
+    "translation": "цифровой",
+    "example": "I use the word “digital” in everyday English.",
+    "exampleTranslation": "Я использую слово «digital» в повседневном английском."
+  },
+  {
+    "english": "technology",
+    "transcription": "/tekˈnɒlədʒi/",
+    "translation": "технология",
+    "example": "I use the word “technology” in everyday English.",
+    "exampleTranslation": "Я использую слово «technology» в повседневном английском."
+  },
+  {
+    "english": "innovate",
+    "transcription": "/ˈɪnəveɪt/",
+    "translation": "внедрять инновации",
+    "example": "I use the word “innovate” in everyday English.",
+    "exampleTranslation": "Я использую слово «innovate» в повседневном английском."
+  },
+  {
+    "english": "automation",
+    "transcription": "/ˌɔːtəˈmeɪʃən/",
+    "translation": "автоматизация",
+    "example": "I use the word “automation” in everyday English.",
+    "exampleTranslation": "Я использую слово «automation» в повседневном английском."
+  },
+  {
+    "english": "process",
+    "transcription": "/ˈprəʊses/",
+    "translation": "процесс",
+    "example": "I use the word “process” in everyday English.",
+    "exampleTranslation": "Я использую слово «process» в повседневном английском."
+  },
+  {
+    "english": "workflow",
+    "transcription": "/ˈwɜːkfləʊ/",
+    "translation": "рабочий процесс",
+    "example": "I use the word “workflow” in everyday English.",
+    "exampleTranslation": "Я использую слово «workflow» в повседневном английском."
+  },
+  {
+    "english": "document",
+    "transcription": "/ˈdɒkjəmənt/",
+    "translation": "документ",
+    "example": "I use the word “document” in everyday English.",
+    "exampleTranslation": "Я использую слово «document» в повседневном английском."
+  },
+  {
+    "english": "file",
+    "transcription": "/faɪl/",
+    "translation": "файл",
+    "example": "I use the word “file” in everyday English.",
+    "exampleTranslation": "Я использую слово «file» в повседневном английском."
+  },
+  {
+    "english": "folder",
+    "transcription": "/ˈfəʊldə/",
+    "translation": "папка",
+    "example": "I use the word “folder” in everyday English.",
+    "exampleTranslation": "Я использую слово «folder» в повседневном английском."
+  },
+  {
+    "english": "spreadsheet",
+    "transcription": "/ˈspredʃiːt/",
+    "translation": "электронная таблица",
+    "example": "I use the word “spreadsheet” in everyday English.",
+    "exampleTranslation": "Я использую слово «spreadsheet» в повседневном английском."
+  },
+  {
+    "english": "presentation",
+    "transcription": "/ˌprezənˈteɪʃən/",
+    "translation": "презентация",
+    "example": "I use the word “presentation” in everyday English.",
+    "exampleTranslation": "Я использую слово «presentation» в повседневном английском."
+  },
+  {
+    "english": "skill",
+    "transcription": "/skɪl/",
+    "translation": "навык",
+    "example": "I use the word “skill” in everyday English.",
+    "exampleTranslation": "Я использую слово «skill» в повседневном английском."
+  },
+  {
+    "english": "training",
+    "transcription": "/ˈtreɪnɪŋ/",
+    "translation": "обучение; тренировка",
+    "example": "I use the word “training” in everyday English.",
+    "exampleTranslation": "Я использую слово «training» в повседневном английском."
+  },
+  {
+    "english": "experience",
+    "transcription": "/ɪkˈspɪəriəns/",
+    "translation": "опыт",
+    "example": "I use the word “experience” in everyday English.",
+    "exampleTranslation": "Я использую слово «experience» в повседневном английском."
+  },
+  {
+    "english": "career",
+    "transcription": "/kəˈrɪə/",
+    "translation": "карьера",
+    "example": "I use the word “career” in everyday English.",
+    "exampleTranslation": "Я использую слово «career» в повседневном английском."
+  }
+]

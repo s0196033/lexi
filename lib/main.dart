@@ -20,13 +20,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'config/supabase_config.dart';
 import 'services/notification_service.dart';
 import 'screens/auth_screen.dart';
+import 'dart:convert';
+import 'package:flutter/services.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
     url: SupabaseConfig.projectUrl,
-    anonKey: SupabaseConfig.publishableKey,
+    publishableKey: SupabaseConfig.publishableKey,
   );
 
   await NotificationService.initialize();
@@ -86,6 +88,38 @@ class _MainScreenState extends State<MainScreen> {
   int selectedIndex = 0;
   List<Word>? selectedStudyWords;
   bool showTranslation = false;
+  List<Word> allWords = words;
+  bool isWordsLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    loadAppWords();
+  }
+
+  Future<void> loadAppWords() async {
+    try {
+      final loadedWords = await loadAllBuiltInWords();
+
+      if (!mounted) return;
+
+      setState(() {
+        allWords = loadedWords;
+        isWordsLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      debugPrint('ОШИБКА ЗАГРУЗКИ СЛОВ: $e');
+
+      setState(() {
+        isWordsLoading = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Ошибка загрузки слов: $e')),
+      );
+    }
+  }
 
   final List<String> titles = [
     'Словарь',
@@ -118,54 +152,26 @@ class _MainScreenState extends State<MainScreen> {
       ),
 
 
-      body: selectedIndex == 0
-          ? const DictionaryScreen()
-          : selectedIndex == 1
-          ? DecksScreen(
-              onStartStudy: (studyWords) {
-                setState(() {
-                  selectedStudyWords = studyWords;
-                  selectedIndex = 2;
-                });
-              },
-            )
-          : selectedIndex == 2
-          ? StudyScreen(
-              studyWords: selectedStudyWords ?? words,
-            )
-          : selectedIndex == 3
-          ? const StatisticsScreen()
-          : selectedIndex == 4
-          ? const ProfileScreen()
-          : Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icons[selectedIndex],
-              size: 64,
-              color: const Color(0xFFE99A56),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              titles[selectedIndex],
-              style: const TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF694832),
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Добро пожаловать в LexiCards!',
-              style: TextStyle(
-                fontSize: 16,
-                color: Color(0xFF806D5D),
-              ),
-            ),
-          ],
-        ),
-      ),
+        body: isWordsLoading
+            ? const Center(child: CircularProgressIndicator())
+            : selectedIndex == 0
+            ? DictionaryScreen(initialWords: allWords)
+            : selectedIndex == 1
+            ? DecksScreen(
+          onStartStudy: (studyWords) {
+            setState(() {
+              selectedStudyWords = studyWords;
+              selectedIndex = 2;
+            });
+          },
+        )
+            : selectedIndex == 2
+            ? StudyScreen(
+          studyWords: selectedStudyWords ?? allWords,
+        )
+            : selectedIndex == 3
+            ? const StatisticsScreen()
+            : const ProfileScreen(),
 
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
@@ -299,10 +305,55 @@ const List<Word> words = [
     exampleTranslation: 'Пожалуйста, продолжай работать.',
   ),
 ];
+Future<List<Word>> loadAllBuiltInWords() async {
+  const paths = [
+    'assets/decks/travel_airport.json',
+    'assets/decks/business_tech.json',
+    'assets/decks/phrasal_verbs.json',
+    'assets/decks/oxford_3000.json',
+  ];
 
+  final result = <Word>[...words];
+
+  for (final path in paths) {
+    final jsonString = await rootBundle.loadString(path);
+    final List<dynamic> jsonData = jsonDecode(jsonString);
+    debugPrint('Загружен файл: $path');
+    debugPrint('Количество слов: ${jsonData.length}');
+
+    final loadedWords = jsonData.map((item) {
+      return Word(
+        english: item['english'],
+        transcription: item['transcription'],
+        translation: item['translation'],
+        example: item['example'],
+        exampleTranslation: item['exampleTranslation'],
+      );
+    }).toList();
+
+    for (final word in loadedWords) {
+      final alreadyExists = result.any(
+            (existing) =>
+        existing.english.toLowerCase() ==
+            word.english.toLowerCase(),
+      );
+
+      if (!alreadyExists) {
+        result.add(word);
+      }
+    }
+  }
+
+  return result;
+}
 
 class DictionaryScreen extends StatefulWidget {
-  const DictionaryScreen({super.key});
+  final List<Word> initialWords;
+
+  const DictionaryScreen({
+    super.key,
+    required this.initialWords,
+  });
 
   @override
   State<DictionaryScreen> createState() => _DictionaryScreenState();
@@ -347,7 +398,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   List<Word> get foundWords {
     final query = searchQuery.trim().toLowerCase();
 
-    final builtInWords = words.where((word) {
+    final builtInWords = widget.initialWords.where((word) {
       if (query.isEmpty) return true;
 
       return word.english.toLowerCase().contains(query) ||
@@ -368,11 +419,21 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
         translation: word.translation,
         example: word.example,
         exampleTranslation: word.exampleTranslation,
-        ),
-      )
+      ),
+    )
         .toList();
 
-    return [...builtInWords, ...userWords];
+    for (final userWord in userWords) {
+      if (!builtInWords.any(
+            (word) =>
+        word.english.toLowerCase() ==
+            userWord.english.toLowerCase(),
+      )) {
+        builtInWords.add(userWord);
+      }
+    }
+
+    return builtInWords;
   }
 
   bool isCustomWord(Word word) {
@@ -2355,10 +2416,12 @@ class _StudyScreenState extends State<StudyScreen> {
               height: hasImage ? 390 : 280,
               child: Padding(
                 padding: const EdgeInsets.all(20),
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
                       if (hasImage) ...[
                         ClipRRect(
                           borderRadius: BorderRadius.circular(14),
@@ -2430,6 +2493,7 @@ class _StudyScreenState extends State<StudyScreen> {
                         ),
                       ],
                     ],
+                    ),
                   ),
                 ),
               ),
@@ -2896,6 +2960,7 @@ class _DecksScreenState extends State<DecksScreen> {
   }
 }
 
+
 class DeckDetailScreen extends StatefulWidget {
   final Deck deck;
   final void Function(List<Word>) onStartStudy;
@@ -2912,10 +2977,32 @@ class DeckDetailScreen extends StatefulWidget {
 
 class _DeckDetailScreenState extends State<DeckDetailScreen> {
   final UserDeckService service = UserDeckService();
+
   List<SavedDeckWord> savedWords = [];
+  List<Word> builtInWords = [];
+
   bool isLoading = true;
 
   String get deckId => 'builtin:${widget.deck.name}';
+
+  String get deckAssetPath {
+    switch (widget.deck.name) {
+      case 'Travel & Airport':
+        return 'assets/decks/travel_airport.json';
+
+      case 'Business & Tech':
+        return 'assets/decks/business_tech.json';
+
+      case 'Phrasal Verbs':
+        return 'assets/decks/phrasal_verbs.json';
+
+      case 'Oxford 3000':
+        return 'assets/decks/oxford_3000.json';
+
+      default:
+        throw Exception('Неизвестная колода: ${widget.deck.name}');
+    }
+  }
 
   @override
   void initState() {
@@ -2924,22 +3011,48 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
   }
 
   Future<void> loadWords() async {
-    final result = await service.loadWordsForDeck(deckId);
+    try {
+      // Загружаем встроенные слова из JSON
+      final jsonString = await rootBundle.loadString(deckAssetPath);
 
-    if (!mounted) return;
+      final List<dynamic> jsonData = jsonDecode(jsonString);
 
-    setState(() {
-      savedWords = result;
-      isLoading = false;
-    });
+      final loadedBuiltInWords = jsonData.map((item) {
+        return Word(
+          english: item['english'],
+          transcription: item['transcription'],
+          translation: item['translation'],
+          example: item['example'],
+          exampleTranslation: item['exampleTranslation'],
+        );
+      }).toList();
+
+      // Загружаем пользовательские слова
+      final result = await service.loadWordsForDeck(deckId);
+
+      if (!mounted) return;
+
+      setState(() {
+        builtInWords = loadedBuiltInWords;
+        savedWords = result;
+        isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        isLoading = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Ошибка загрузки слов колоды: $e'),
+        ),
+      );
+    }
   }
 
-
   List<Word> get deckWords {
-    final builtInWords = words
-        .where((word) => widget.deck.sampleWords.contains(word.english))
-        .toList();
-
     final customWords = savedWords.map((item) {
       return Word(
         english: item.english,
@@ -2966,12 +3079,12 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
     return result;
   }
 
-
   Future<void> removeWord(String english) async {
     await service.removeWordFromDeck(
       deckId: deckId,
       english: english,
     );
+
     await loadWords();
   }
 
@@ -2987,7 +3100,9 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
       ),
       backgroundColor: const Color(0xFFFFF9F2),
       body: isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(
+        child: CircularProgressIndicator(),
+      )
           : Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -3028,17 +3143,22 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
                 itemCount: studyWords.length,
                 itemBuilder: (context, index) {
                   final word = studyWords[index];
+
                   final isCustom = savedWords.any(
                         (item) =>
                     item.english.toLowerCase() ==
-                        word.english.toLowerCase(),
+                        word.english.toLowerCase() &&
+                        !builtInWords.any(
+                              (builtIn) =>
+                          builtIn.english.toLowerCase() ==
+                              word.english.toLowerCase(),
+                        ),
                   );
 
                   return Card(
                     color: Colors.white,
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
-
                       leading: word.imagePath != null &&
                           File(word.imagePath!).existsSync()
                           ? ClipRRect(
@@ -3054,7 +3174,6 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
                         Icons.menu_book_rounded,
                         color: Color(0xFFE99A56),
                       ),
-
                       title: Text(word.english),
                       subtitle: Text(
                         '${word.transcription}\n${word.translation}',
@@ -3081,6 +3200,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
     );
   }
 }
+
 
 class UserDeckDetailScreen extends StatefulWidget {
   final UserDeck deck;

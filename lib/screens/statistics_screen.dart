@@ -111,52 +111,66 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     });
   }
 
+
   Widget buildStatCard(
       String title,
       int value,
-      IconData icon,
-      ) {
-    return Card(
-      color: const Color(0xFFFFFFFF),
-      elevation: 2,
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Row(
-          children: [
-            Icon(
-              icon,
-              size: 36,
-              color: accentColor,
+      IconData icon, {
+        Color color = accentColor,
+      }) {
+    return Container(
+      constraints: const BoxConstraints(
+        minHeight: 150,
+      ),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF694832).withValues(alpha: 0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(12),
             ),
-            const SizedBox(width: 20),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      color: secondaryColor,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    value.toString(),
-                    style: const TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.bold,
-                      color: textColor,
-                    ),
-                  ),
-                ],
-              ),
+            child: Icon(icon, color: color, size: 20),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            value.toString(),
+            style: const TextStyle(
+              fontSize: 25,
+              fontWeight: FontWeight.bold,
+              color: textColor,
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            title,
+            softWrap: true,
+            style: const TextStyle(
+              fontSize: 12,
+              height: 1.2,
+              color: secondaryColor,
+            ),
+          ),
+        ],
       ),
     );
   }
+
 
   // Цветной элемент легенды графика
   Widget buildLegendItem(String title, Color color) {
@@ -333,93 +347,218 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    if (isLoading) {
-      return const Center(
+        @override
+        Widget build(BuildContext context) {
+        if (isLoading) {
+        return const Center(
         child: CircularProgressIndicator(),
-      );
-    }
+        );
+        }
 
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
+        return ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
         const Text(
-          'Мой прогресс',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: textColor,
-          ),
+        'Мой прогресс',
+        style: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+        color: textColor,
+        ),
+        ),
+
+        const SizedBox(height: 6),
+
+        const Text(
+        'Ваши результаты изучения английского',
+        style: TextStyle(
+        fontSize: 13,
+        color: secondaryColor,
+        ),
+        ),
+
+        const SizedBox(height: 18),
+
+        GridView.count(
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 1.35,
+        children: [
+        buildStatCard(
+        'Изучено слов',
+        studiedWords,
+        Icons.menu_book_rounded,
+        ),
+        buildStatCard(
+        'К повторению',
+        wordsDue,
+        Icons.replay_rounded,
+        color: unknownColor,
+        ),
+        buildStatCard(
+        'Успешные повторы',
+        successfulRepetitions,
+        Icons.trending_up_rounded,
+        ),
+        buildStatCard(
+        'Всего ответов',
+        totalAnswers,
+        Icons.history_rounded,
+        color: secondaryColor,
+        ),
+        ],
+        ),
+
+        const SizedBox(height: 26),
+
+        const Text(
+        'История обучения',
+        style: TextStyle(
+        fontSize: 22,
+        fontWeight: FontWeight.bold,
+        color: textColor,
+        ),
+        ),
+
+        const SizedBox(height: 6),
+
+        const Text(
+        'Как вы справляетесь с карточками',
+        style: TextStyle(
+        fontSize: 13,
+        color: secondaryColor,
+        ),
         ),
 
         const SizedBox(height: 16),
 
-        buildStatCard(
-          'Изучено слов',
-          studiedWords,
-          Icons.menu_book_rounded,
+        Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
         ),
-
-        buildStatCard(
-          'Ожидают повторения',
-          wordsDue,
-          Icons.replay_rounded,
-        ),
-
-        buildStatCard(
-          'Успешные повторы в текущих сериях',
-          successfulRepetitions,
-          Icons.trending_up_rounded,
-        ),
-
-        const SizedBox(height: 20),
-
+        child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+        Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
         const Text(
-          'История обучения',
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: textColor,
-          ),
+        'Правильные ответы',
+        style: TextStyle(
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+        color: textColor,
+        ),
+        ),
+        Text(
+        '$knownPercentage%',
+        style: const TextStyle(
+        fontSize: 22,
+        fontWeight: FontWeight.bold,
+        color: accentColor,
+        ),
+        ),
+        ],
         ),
 
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
 
-        buildStatCard(
-          'Всего ответов',
-          totalAnswers,
-          Icons.history_rounded,
+        ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: LinearProgressIndicator(
+        value: totalAnswers == 0
+        ? 0
+        : knownAnswers / totalAnswers,
+        minHeight: 10,
+        backgroundColor: unknownColor.withValues(alpha: 0.5),
+        valueColor:
+        const AlwaysStoppedAnimation<Color>(accentColor),
+        ),
         ),
 
-        buildStatCard(
-          'Ответы «Знаю»',
-          knownAnswers,
-          Icons.check_circle_outline_rounded,
+        const SizedBox(height: 18),
+
+        Row(
+        children: [
+        Expanded(
+        child: _historyValue(
+        'Знаю',
+        knownAnswers,
+        accentColor,
+        Icons.check_circle_rounded,
+        ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+        child: _historyValue(
+        'Не знаю',
+        unknownAnswers,
+        unknownColor,
+        Icons.cancel_rounded,
+        ),
+        ),
+        ],
+        ),
+        ],
+        ),
         ),
 
-        buildStatCard(
-          'Ответы «Не знаю»',
-          unknownAnswers,
-          Icons.cancel_outlined,
-        ),
-
-        buildStatCard(
-          'Доля ответов «Знаю», %',
-          knownPercentage,
-          Icons.percent_rounded,
-        ),
-
-        const SizedBox(height: 20),
+        const SizedBox(height: 22),
 
         buildActivityChart(),
 
         const SizedBox(height: 20),
-      ],
-    );
-  }
+        ],
+        );
+        }
+Widget _historyValue(
+String title,
+int value,
+Color color,
+IconData icon,
+) {
+return Container(
+padding: const EdgeInsets.all(12),
+decoration: BoxDecoration(
+color: color.withValues(alpha: 0.5),
+borderRadius: BorderRadius.circular(14),
+),
+child: Row(
+children: [
+Icon(icon, color: color, size: 20),
+const SizedBox(width: 8),
+Expanded(
+child: Column(
+crossAxisAlignment: CrossAxisAlignment.start,
+children: [
+Text(
+value.toString(),
+style: const TextStyle(
+fontSize: 19,
+fontWeight: FontWeight.bold,
+color: textColor,
+),
+),
+Text(
+title,
+style: const TextStyle(
+fontSize: 12,
+color: secondaryColor,
+),
+),
+],
+),
+),
+],
+),
+);
 }
-
+}
 // Данные активности за один день
 class DailyActivity {
   final DateTime date;

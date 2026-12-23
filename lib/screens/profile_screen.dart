@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../services/notification_service.dart';
 
@@ -219,6 +220,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     controller.dispose();
   }
+  Future<void> signOut() async {
+    await Supabase.instance.client.auth.signOut();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -421,6 +425,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: selectReminderTime,
               ),
             ],
+          ),
+        ),
+        const SizedBox(height: 24),
+
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            onPressed: signOut,
+            icon: const Icon(Icons.logout_rounded),
+            label: const Text('Выйти из аккаунта'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: const Color(0xFF694832),
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              side: const BorderSide(
+                color: Color(0xFFE99A56),
+              ),
+            ),
           ),
         ),
       ],
