@@ -7,6 +7,11 @@ class SavedDeckWord {
   final String example;
   final String exampleTranslation;
 
+  // Дополнительные данные пользовательского слова.
+  // Для старых записей эти поля могут отсутствовать.
+  final String? customWordId;
+  final String? imagePath;
+
   const SavedDeckWord({
     required this.deckId,
     required this.english,
@@ -14,18 +19,20 @@ class SavedDeckWord {
     required this.translation,
     required this.example,
     required this.exampleTranslation,
+    this.customWordId,
+    this.imagePath,
   });
 
-  Map<String, dynamic> toMap() {
-    return {
-      'deckId': deckId,
-      'english': english,
-      'transcription': transcription,
-      'translation': translation,
-      'example': example,
-      'exampleTranslation': exampleTranslation,
-    };
-  }
+  Map<String, dynamic> toMap() => {
+    'deckId': deckId,
+    'english': english,
+    'transcription': transcription,
+    'translation': translation,
+    'example': example,
+    'exampleTranslation': exampleTranslation,
+    'customWordId': customWordId,
+    'imagePath': imagePath,
+  };
 
   factory SavedDeckWord.fromMap(Map<String, dynamic> map) {
     return SavedDeckWord(
@@ -35,6 +42,8 @@ class SavedDeckWord {
       translation: map['translation'] ?? '',
       example: map['example'] ?? '',
       exampleTranslation: map['exampleTranslation'] ?? '',
+      customWordId: map['customWordId'],
+      imagePath: map['imagePath'],
     );
   }
 }

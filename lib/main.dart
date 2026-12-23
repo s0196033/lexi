@@ -1,6 +1,5 @@
 
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'models/word_progress.dart';
 import 'services/progress_service.dart';
 import 'screens/statistics_screen.dart';
@@ -13,6 +12,10 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'models/user_deck.dart';
 import 'models/saved_deck_word.dart';
 import 'services/user_deck_service.dart';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
+import 'models/custom_word.dart';
+import 'services/custom_word_service.dart';
 
 void main() {
   runApp(const LexiCardsApp());
@@ -149,12 +152,14 @@ class _MainScreenState extends State<MainScreen> {
   }
 }
 
+
 class Word {
   final String english;
   final String transcription;
   final String translation;
   final String example;
   final String exampleTranslation;
+  final String? imagePath;
 
   const Word({
     required this.english,
@@ -162,8 +167,10 @@ class Word {
     required this.translation,
     required this.example,
     required this.exampleTranslation,
+    this.imagePath,
   });
 }
+
 
 const List<Word> words = [
   Word(
@@ -270,17 +277,22 @@ class DictionaryScreen extends StatefulWidget {
 class _DictionaryScreenState extends State<DictionaryScreen> {
   String searchQuery = '';
 
-  // Данные, полученные из FreeDict
   DictionaryEntry? onlineEntry;
-
-  // Состояние загрузки
   bool isOnlineLoading = false;
-
-  // Сообщение об ошибке
   String? onlineError;
 
   final TextEditingController searchController =
   TextEditingController();
+
+  final CustomWordService customWordService = CustomWordService();
+
+  List<CustomWord> customWords = [];
+
+  @override
+  void initState() {
+    super.initState();
+    loadCustomWords();
+  }
 
   @override
   void dispose() {
@@ -288,33 +300,117 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     super.dispose();
   }
 
-  // Поиск по английскому слову и русскому переводу
+  Future<void> loadCustomWords() async {
+    final loadedWords = await customWordService.loadWords();
+
+    if (!mounted) return;
+
+    setState(() {
+      customWords = loadedWords;
+    });
+  }
+
   List<Word> get foundWords {
     final query = searchQuery.trim().toLowerCase();
 
-    if (query.isEmpty) {
-      return words;
-    }
+    final builtInWords = words.where((word) {
+      if (query.isEmpty) return true;
 
-    return words.where((word) {
       return word.english.toLowerCase().contains(query) ||
           word.translation.toLowerCase().contains(query);
     }).toList();
+
+    final userWords = customWords
+        .where((word) {
+      if (query.isEmpty) return true;
+
+      return word.english.toLowerCase().contains(query) ||
+          word.translation.toLowerCase().contains(query);
+    })
+        .map(
+          (word) => Word(
+        english: word.english,
+        transcription: word.transcription,
+        translation: word.translation,
+        example: word.example,
+        exampleTranslation: word.exampleTranslation,
+        ),
+      )
+        .toList();
+
+    return [...builtInWords, ...userWords];
   }
 
-  // Открытие подробной информации о слове
-  void openWordDetails(Word word) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return WordDetailsSheet(word: word);
-      },
+  bool isCustomWord(Word word) {
+    return customWords.any(
+          (item) =>
+      item.english.toLowerCase() ==
+          word.english.toLowerCase(),
     );
   }
 
-  // Открытие подробной информации из FreeDict
+  CustomWord? findCustomWord(Word word) {
+    try {
+      return customWords.firstWhere(
+            (item) =>
+        item.english.toLowerCase() ==
+            word.english.toLowerCase(),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> openWordDetails(Word word) async {
+    final customWord = findCustomWord(word);
+
+    if (customWord != null) {
+      final result = await showModalBottomSheet<String>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) {
+          return CustomWordDetailsSheet(word: customWord);
+        },
+      );
+
+      if (!mounted) return;
+
+      if (result == 'edit') {
+        await openWordForm(existingWord: customWord);
+      } else if (result == 'delete') {
+        await customWordService.removeWord(customWord.id);
+        await loadCustomWords();
+      }
+    } else {
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) {
+          return WordDetailsSheet(word: word);
+        },
+      );
+    }
+  }
+
+  Future<void> openWordForm({CustomWord? existingWord}) async {
+    final saved = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFFFFF9F2),
+      builder: (context) {
+        return CustomWordFormSheet(
+          existingWord: existingWord,
+        );
+      },
+    );
+
+    if (saved == true) {
+      await loadCustomWords();
+    }
+  }
+
   void openOnlineWordDetails(DictionaryEntry entry) {
     showModalBottomSheet<void>(
       context: context,
@@ -326,7 +422,6 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     );
   }
 
-  // Поиск слова через FreeDict
   Future<void> searchOnline() async {
     final query = searchQuery.trim();
 
@@ -366,19 +461,34 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Английский словарь',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF694832),
-            ),
+          Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'Английский словарь',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF694832),
+                  ),
+                ),
+              ),
+              IconButton.filled(
+                onPressed: () => openWordForm(),
+                icon: const Icon(Icons.add_rounded),
+                tooltip: 'Добавить своё слово',
+                style: IconButton.styleFrom(
+                  backgroundColor: const Color(0xFFE99A56),
+                  foregroundColor: Colors.white,
+                ),
+              ),
+            ],
           ),
 
           const SizedBox(height: 8),
 
           const Text(
-            'Находите новые слова и изучайте их значение',
+            'Находите новые слова и добавляйте собственные',
             style: TextStyle(
               fontSize: 14,
               color: Color(0xFF806D5D),
@@ -387,12 +497,13 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
 
           const SizedBox(height: 20),
 
-          // Поле поиска
           TextField(
             controller: searchController,
             onChanged: (value) {
               setState(() {
                 searchQuery = value;
+                onlineEntry = null;
+                onlineError = null;
               });
             },
             decoration: InputDecoration(
@@ -412,6 +523,8 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                   searchController.clear();
                   setState(() {
                     searchQuery = '';
+                    onlineEntry = null;
+                    onlineError = null;
                   });
                 },
               )
@@ -442,7 +555,6 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
 
           const SizedBox(height: 12),
 
-          // Кнопка поиска через FreeDict
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
@@ -453,9 +565,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                   ? const SizedBox(
                 width: 18,
                 height: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                ),
+                child: CircularProgressIndicator(strokeWidth: 2),
               )
                   : const Icon(Icons.language_rounded),
               label: Text(
@@ -475,7 +585,6 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
             ),
           ),
 
-          // Сообщение об ошибке онлайн-поиска
           if (onlineError != null) ...[
             const SizedBox(height: 10),
             Text(
@@ -487,85 +596,81 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
             ),
           ],
 
-          // Результат онлайн-поиска
           if (onlineEntry != null) ...[
             const SizedBox(height: 12),
             Card(
               color: Colors.white,
               child: InkWell(
                 borderRadius: BorderRadius.circular(12),
-                onTap: () {
-                  openOnlineWordDetails(onlineEntry!);
-                },
+                onTap: () => openOnlineWordDetails(onlineEntry!),
                 child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      onlineEntry!.word,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF694832),
-                      ),
-                    ),
-                    if (onlineEntry!.pronunciation.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 5),
-                        child: Text(
-                          onlineEntry!.pronunciation,
-                          style: const TextStyle(
-                            color: Color(0xFF806D5D),
-                          ),
-                        ),
-                      ),
-                    if (onlineEntry!.cefrLevel.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Text(
-                          'Уровень: ${onlineEntry!.cefrLevel}',
-                          style: const TextStyle(
-                            color: Color(0xFFE99A56),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    const SizedBox(height: 10),
-                    const Text(
-                      'Перевод',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF694832),
-                      ),
-                    ),
-                    Text(
-                      onlineEntry!.translations.isEmpty
-                          ? 'Перевод не найден'
-                          : onlineEntry!.translations.join(', '),
-                      style: const TextStyle(
-                        color: Color(0xFF806D5D),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    if (onlineEntry!.attribution.isNotEmpty)
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        onlineEntry!.attribution,
+                        onlineEntry!.word,
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF694832),
+                        ),
+                      ),
+                      if (onlineEntry!.pronunciation.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5),
+                          child: Text(
+                            onlineEntry!.pronunciation,
+                            style: const TextStyle(
+                              color: Color(0xFF806D5D),
+                            ),
+                          ),
+                        ),
+                      if (onlineEntry!.cefrLevel.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            'Уровень: ${onlineEntry!.cefrLevel}',
+                            style: const TextStyle(
+                              color: Color(0xFFE99A56),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 10),
+                      const Text(
+                        'Перевод',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF694832),
+                        ),
+                      ),
+                      Text(
+                        onlineEntry!.translations.isEmpty
+                            ? 'Перевод не найден'
+                            : onlineEntry!.translations.join(', '),
+                        style: const TextStyle(
                           color: Color(0xFF806D5D),
                         ),
                       ),
-                  ],
+                      const SizedBox(height: 8),
+                      if (onlineEntry!.attribution.isNotEmpty)
+                        Text(
+                          onlineEntry!.attribution,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF806D5D),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
           ],
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
 
-          // Количество найденных слов
           Text(
             searchQuery.isEmpty
                 ? 'Доступные слова (${results.length})'
@@ -579,7 +684,6 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
 
           const SizedBox(height: 12),
 
-          // Результаты поиска
           Expanded(
             child: results.isEmpty
                 ? Center(
@@ -602,7 +706,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                   ),
                   const SizedBox(height: 6),
                   const Text(
-                    'Попробуйте изменить поисковый запрос',
+                    'Попробуйте изменить запрос или добавьте слово самостоятельно',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Color(0xFF806D5D),
@@ -613,11 +717,11 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
             )
                 : ListView.separated(
               itemCount: results.length,
-              separatorBuilder: (context, index) {
-                return const SizedBox(height: 8);
-              },
+              separatorBuilder: (context, index) =>
+              const SizedBox(height: 8),
               itemBuilder: (context, index) {
                 final word = results[index];
+                final customWord = findCustomWord(word);
 
                 return Card(
                   color: Colors.white,
@@ -631,6 +735,18 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                       horizontal: 16,
                       vertical: 8,
                     ),
+                    leading: customWord?.imagePath != null &&
+                        File(customWord!.imagePath!).existsSync()
+                        ? ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.file(
+                        File(customWord.imagePath!),
+                        width: 48,
+                        height: 48,
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                        : null,
                     title: Text(
                       word.english,
                       style: const TextStyle(
@@ -642,8 +758,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                     subtitle: Padding(
                       padding: const EdgeInsets.only(top: 5),
                       child: Column(
-                        crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             word.transcription,
@@ -658,6 +773,17 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                               color: Color(0xFF694832),
                             ),
                           ),
+                          if (isCustomWord(word))
+                            const Padding(
+                              padding: EdgeInsets.only(top: 4),
+                              child: Text(
+                                'Моё слово',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: Color(0xFFE99A56),
+                                ),
+                              ),
+                            ),
                         ],
                       ),
                     ),
@@ -665,9 +791,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                       Icons.chevron_right_rounded,
                       color: Color(0xFFE99A56),
                     ),
-                    onTap: () {
-                      openWordDetails(word);
-                    },
+                    onTap: () => openWordDetails(word),
                   ),
                 );
               },
@@ -678,6 +802,682 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     );
   }
 }
+
+class CustomWordFormSheet extends StatefulWidget {
+  final CustomWord? existingWord;
+
+  const CustomWordFormSheet({
+    super.key,
+    this.existingWord,
+  });
+
+  @override
+  State<CustomWordFormSheet> createState() =>
+      _CustomWordFormSheetState();
+}
+
+class _CustomWordFormSheetState extends State<CustomWordFormSheet> {
+  final _formKey = GlobalKey<FormState>();
+
+  late final TextEditingController englishController;
+  late final TextEditingController transcriptionController;
+  late final TextEditingController translationController;
+  late final TextEditingController exampleController;
+  late final TextEditingController exampleTranslationController;
+
+  final CustomWordService service = CustomWordService();
+  final ImagePicker imagePicker = ImagePicker();
+
+  XFile? selectedImage;
+  bool removeExistingImage = false;
+  bool isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final word = widget.existingWord;
+
+    englishController = TextEditingController(text: word?.english ?? '');
+    transcriptionController =
+        TextEditingController(text: word?.transcription ?? '');
+    translationController =
+        TextEditingController(text: word?.translation ?? '');
+    exampleController = TextEditingController(text: word?.example ?? '');
+    exampleTranslationController =
+        TextEditingController(text: word?.exampleTranslation ?? '');
+  }
+
+  @override
+  void dispose() {
+    englishController.dispose();
+    transcriptionController.dispose();
+    translationController.dispose();
+    exampleController.dispose();
+    exampleTranslationController.dispose();
+    super.dispose();
+  }
+
+  Future<void> pickImage() async {
+    final image = await imagePicker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 85,
+      maxWidth: 1200,
+    );
+
+    if (image != null && mounted) {
+      setState(() {
+        selectedImage = image;
+        removeExistingImage = false;
+      });
+    }
+  }
+
+  Future<void> saveWord() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() {
+      isSaving = true;
+    });
+
+    try {
+      String? imagePath = widget.existingWord?.imagePath;
+
+      if (selectedImage != null) {
+        imagePath = await service.saveImage(selectedImage!.path);
+
+        if (widget.existingWord?.imagePath != null) {
+          await service.deleteImage(widget.existingWord!.imagePath);
+        }
+      } else if (removeExistingImage) {
+        await service.deleteImage(imagePath);
+        imagePath = null;
+      }
+
+      if (widget.existingWord == null) {
+        final newWord = CustomWord(
+          id: DateTime.now().microsecondsSinceEpoch.toString(),
+          english: englishController.text.trim(),
+          transcription: transcriptionController.text.trim(),
+          translation: translationController.text.trim(),
+          example: exampleController.text.trim(),
+          exampleTranslation: exampleTranslationController.text.trim(),
+          imagePath: imagePath,
+        );
+
+        final added = await service.addWord(newWord);
+
+        if (!added) {
+          if (!mounted) return;
+
+          setState(() {
+            isSaving = false;
+          });
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Такое английское слово уже есть в словаре.'),
+            ),
+          );
+          return;
+        }
+      } else {
+        final updatedWord = widget.existingWord!.copyWith(
+          english: englishController.text.trim(),
+          transcription: transcriptionController.text.trim(),
+          translation: translationController.text.trim(),
+          example: exampleController.text.trim(),
+          exampleTranslation: exampleTranslationController.text.trim(),
+          imagePath: imagePath,
+          removeImage: removeExistingImage,
+        );
+
+        await service.updateWord(updatedWord);
+      }
+
+      if (!mounted) return;
+
+      Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        isSaving = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Не удалось сохранить слово: $e')),
+      );
+    }
+  }
+
+  Widget buildTextField({
+    required TextEditingController controller,
+    required String label,
+    int maxLines = 1,
+    bool requiredField = false,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: TextFormField(
+        controller: controller,
+        maxLines: maxLines,
+        decoration: InputDecoration(
+          labelText: label,
+          filled: true,
+          fillColor: Colors.white,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide.none,
+          ),
+        ),
+        validator: requiredField
+            ? (value) {
+          if (value == null || value.trim().isEmpty) {
+            return 'Заполни это поле';
+          }
+          return null;
+        }
+            : null,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final oldImagePath = widget.existingWord?.imagePath;
+
+    Widget? imagePreview;
+
+    if (selectedImage != null) {
+      imagePreview = Image.file(
+        File(selectedImage!.path),
+        height: 160,
+        width: double.infinity,
+        fit: BoxFit.cover,
+      );
+    } else if (oldImagePath != null &&
+        !removeExistingImage &&
+        File(oldImagePath).existsSync()) {
+      imagePreview = Image.file(
+        File(oldImagePath),
+        height: 160,
+        width: double.infinity,
+        fit: BoxFit.cover,
+      );
+    }
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          left: 20,
+          right: 20,
+          top: 24,
+          bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+        ),
+        child: SingleChildScrollView(
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFD8C5B3),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 22),
+
+                Text(
+                  widget.existingWord == null
+                      ? 'Новое слово'
+                      : 'Редактирование слова',
+                  style: const TextStyle(
+                    fontSize: 23,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF694832),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                buildTextField(
+                  controller: englishController,
+                  label: 'Английское слово *',
+                  requiredField: true,
+                ),
+
+                buildTextField(
+                  controller: transcriptionController,
+                  label: 'Транскрипция',
+                ),
+
+                buildTextField(
+                  controller: translationController,
+                  label: 'Перевод *',
+                  requiredField: true,
+                ),
+
+                buildTextField(
+                  controller: exampleController,
+                  label: 'Пример на английском',
+                  maxLines: 2,
+                ),
+
+                buildTextField(
+                  controller: exampleTranslationController,
+                  label: 'Перевод примера',
+                  maxLines: 2,
+                ),
+
+                const SizedBox(height: 4),
+
+                if (imagePreview != null) ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: imagePreview,
+                  ),
+                  const SizedBox(height: 8),
+                ],
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: pickImage,
+                        icon: const Icon(Icons.photo_library_outlined),
+                        label: const Text('Выбрать фото'),
+                      ),
+                    ),
+                    if (imagePreview != null) ...[
+                      const SizedBox(width: 8),
+                      IconButton(
+                        onPressed: () {
+                          setState(() {
+                            selectedImage = null;
+                            removeExistingImage = true;
+                          });
+                        },
+                        icon: const Icon(
+                          Icons.delete_outline,
+                          color: Colors.red,
+                        ),
+                        tooltip: 'Убрать фото',
+                      ),
+                    ],
+                  ],
+                ),
+
+                const SizedBox(height: 22),
+
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: isSaving ? null : saveWord,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFE99A56),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 15),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    child: isSaving
+                        ? const CircularProgressIndicator(
+                      color: Colors.white,
+                    )
+                        : Text(
+                      widget.existingWord == null
+                          ? 'Добавить слово'
+                          : 'Сохранить изменения',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+class CustomWordDetailsSheet extends StatelessWidget {
+  final CustomWord word;
+
+  const CustomWordDetailsSheet({
+    super.key,
+    required this.word,
+  });
+
+  Future<void> _addToDeck(BuildContext context) async {
+    final deckService = UserDeckService();
+
+    // Загружаем пользовательские колоды.
+    final userDecks = await deckService.loadDecks();
+
+    if (!context.mounted) return;
+
+    // Показываем список готовых и пользовательских колод.
+    final selectedDeckId = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: const Color(0xFFFFF9F2),
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(24),
+        ),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Выберите колоду',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF694832),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      const Text(
+                        'Готовые колоды',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF806D5D),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+
+                      ...decks.map(
+                            (deck) => ListTile(
+                          leading: Icon(
+                            deck.icon,
+                            color: const Color(0xFFE99A56),
+                          ),
+                          title: Text(deck.name),
+                          subtitle: Text(deck.description),
+                          onTap: () {
+                            Navigator.pop(
+                              sheetContext,
+                              'builtin:${deck.name}',
+                            );
+                          },
+                        ),
+                      ),
+
+                      if (userDecks.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        const Divider(),
+                        const Text(
+                          'Мои колоды',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF806D5D),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+
+                        ...userDecks.map(
+                              (deck) => ListTile(
+                            leading: const Icon(
+                              Icons.folder_rounded,
+                              color: Color(0xFFE99A56),
+                            ),
+                            title: Text(deck.name),
+                            subtitle: Text(deck.description),
+                            onTap: () {
+                              Navigator.pop(
+                                sheetContext,
+                                deck.id,
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+
+    if (selectedDeckId == null || !context.mounted) return;
+
+    // Сохраняем слово вместе с фотографией и ID.
+    final added = await deckService.addWordToDeck(
+      deckId: selectedDeckId,
+      english: word.english,
+      transcription: word.transcription,
+      translation: word.translation,
+      example: word.example,
+      exampleTranslation: word.exampleTranslation,
+      customWordId: word.id,
+      imagePath: word.imagePath,
+    );
+
+    if (!context.mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          added
+              ? 'Слово добавлено в колоду'
+              : 'Это слово уже есть в выбранной колоде',
+        ),
+        backgroundColor: added
+            ? const Color(0xFF806D5D)
+            : Colors.orange.shade700,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hasImage = word.imagePath != null &&
+        File(word.imagePath!).existsSync();
+
+    return Container(
+      decoration: const BoxDecoration(
+        color: Color(0xFFFFF9F2),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(24),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD8C5B3),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              if (hasImage) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: Image.file(
+                    File(word.imagePath!),
+                    width: double.infinity,
+                    height: 200,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                const SizedBox(height: 20),
+              ],
+
+              Center(
+                child: Text(
+                  word.english,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF694832),
+                  ),
+                ),
+              ),
+
+              if (word.transcription.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Center(
+                  child: Text(
+                    word.transcription,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      color: Color(0xFF806D5D),
+                    ),
+                  ),
+                ),
+              ],
+
+              const SizedBox(height: 24),
+
+              const Text(
+                'Перевод',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF694832),
+                ),
+              ),
+
+              const SizedBox(height: 10),
+              _detailBox(word.translation),
+
+              if (word.example.isNotEmpty) ...[
+                const SizedBox(height: 22),
+                const Text(
+                  'Пример употребления',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF694832),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                _detailBox(word.example),
+              ],
+
+              if (word.exampleTranslation.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                _detailBox(word.exampleTranslation),
+              ],
+
+              const SizedBox(height: 24),
+
+              // Новая кнопка добавления в колоду.
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () => _addToDeck(context),
+                  icon: const Icon(Icons.add_to_photos_outlined),
+                  label: const Text('Добавить в колоду'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF694832),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () => Navigator.pop(context, 'edit'),
+                  icon: const Icon(Icons.edit_outlined),
+                  label: const Text('Редактировать'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFE99A56),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () => Navigator.pop(context, 'delete'),
+                  icon: const Icon(Icons.delete_outline),
+                  label: const Text('Удалить слово'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.red,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              SizedBox(
+                width: double.infinity,
+                child: TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Закрыть'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _detailBox(String text) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 17,
+          color: Color(0xFF694832),
+        ),
+      ),
+    );
+  }
+}
+
 
 // Подробная информация о слове из FreeDict
 class OnlineWordDetailsSheet extends StatelessWidget {
@@ -696,6 +1496,121 @@ class OnlineWordDetailsSheet extends StatelessWidget {
     super.key,
     required this.entry,
   });
+
+  Future<void> addToDeck(BuildContext context) async {
+    final service = UserDeckService();
+    final userDecks = await service.loadDecks();
+
+    if (!context.mounted) return;
+
+    final selectedDeckId = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: const Color(0xFFFFF9F2),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.all(16),
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(12),
+                child: Text(
+                  'Выбери колоду',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF694832),
+                  ),
+                ),
+              ),
+              const Divider(),
+              const Padding(
+                padding: EdgeInsets.all(12),
+                child: Text(
+                  'Готовые колоды',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF806D5D),
+                  ),
+                ),
+              ),
+              ...decks.map(
+                    (deck) => ListTile(
+                  leading: const Icon(
+                    Icons.folder_outlined,
+                    color: Color(0xFFE99A56),
+                  ),
+                  title: Text(deck.name),
+                  onTap: () => Navigator.pop(
+                    sheetContext,
+                    'builtin:${deck.name}',
+                  ),
+                ),
+              ),
+              if (userDecks.isNotEmpty) ...[
+                const Divider(),
+                const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: Text(
+                    'Мои колоды',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF806D5D),
+                    ),
+                  ),
+                ),
+                ...userDecks.map(
+                      (deck) => ListTile(
+                    leading: const Icon(
+                      Icons.folder_rounded,
+                      color: Color(0xFFE99A56),
+                    ),
+                    title: Text(deck.name),
+                    onTap: () => Navigator.pop(
+                      sheetContext,
+                      deck.id,
+                    ),
+                  ),
+                ),
+              ],
+              if (userDecks.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: Text(
+                    'Сначала создай собственную колоду на вкладке «Колоды».',
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+
+    if (selectedDeckId == null || !context.mounted) return;
+
+    final added = await service.addWordToDeck(
+      deckId: selectedDeckId,
+      english: entry.word,
+      transcription: entry.pronunciation,
+      translation: entry.translations.join(', '),
+      example: entry.examples.isNotEmpty
+          ? entry.examples.first
+          : '',
+      exampleTranslation: '',
+    );
+
+    if (!context.mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          added
+              ? 'Слово добавлено в колоду'
+              : 'Это слово уже есть в выбранной колоде',
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -865,7 +1780,23 @@ class OnlineWordDetailsSheet extends StatelessWidget {
                 ),
 
               const SizedBox(height: 20),
-
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () => addToDeck(context),
+                  icon: const Icon(Icons.add_rounded),
+                  label: const Text('Добавить в колоду'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFE99A56),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -1319,6 +2250,8 @@ class _StudyScreenState extends State<StudyScreen> {
       );
     }
     final word = availableStudyWords[currentCardIndex];
+    final hasImage = word.imagePath != null &&
+        File(word.imagePath!).existsSync();
 
     return Padding(
       padding: const EdgeInsets.all(20),
@@ -1356,72 +2289,96 @@ class _StudyScreenState extends State<StudyScreen> {
           ),
 
           const SizedBox(height: 24),
+
           Card(
             color: Colors.white,
             elevation: 3,
             child: SizedBox(
               width: double.infinity,
-              height: 280,
+              height: hasImage ? 390 : 280,
               child: Padding(
                 padding: const EdgeInsets.all(20),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      word.english,
-                      style: const TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF694832),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          word.transcription,
-                          style: const TextStyle(fontSize: 18),
-                        ),
-                        const SizedBox(width: 8),
-                        IconButton(
-                          onPressed: () {
-                            speakWord(word.english);
-                          },
-                          icon: const Icon(
-                            Icons.volume_up_rounded,
-                            color: Color(0xFFE99A56),
-                            size: 26,
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (hasImage) ...[
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: Image.file(
+                            File(word.imagePath!),
+                            width: double.infinity,
+                            height: 110,
+                            fit: BoxFit.cover,
                           ),
-                          tooltip: 'Прослушать произношение',
+                        ),
+                        const SizedBox(height: 14),
+                      ],
+
+                      Text(
+                        word.english,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF694832),
+                        ),
+                      ),
+
+                      const SizedBox(height: 12),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              word.transcription,
+                              style: const TextStyle(fontSize: 18),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          IconButton(
+                            onPressed: () {
+                              speakWord(word.english);
+                            },
+                            icon: const Icon(
+                              Icons.volume_up_rounded,
+                              color: Color(0xFFE99A56),
+                              size: 26,
+                            ),
+                            tooltip: 'Прослушать произношение',
+                          ),
+                        ],
+                      ),
+
+                      if (showTranslation) ...[
+                        const SizedBox(height: 20),
+                        Text(
+                          word.translation,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 22,
+                            color: Color(0xFFE99A56),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          word.example,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          word.exampleTranslation,
+                          textAlign: TextAlign.center,
                         ),
                       ],
-                    ),
-                    if (showTranslation) ...[
-                      const SizedBox(height: 20),
-                      Text(
-                        word.translation,
-                        style: const TextStyle(
-                          fontSize: 22,
-                          color: Color(0xFFE99A56),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        word.example,
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        word.exampleTranslation,
-                        textAlign: TextAlign.center,
-                      ),
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
+
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
@@ -1549,7 +2506,7 @@ const List<Deck> decks = [
 ];
 
 
-class DecksScreen extends StatelessWidget {
+class DecksScreen extends StatefulWidget {
   final void Function(List<Word>) onStartStudy;
 
   const DecksScreen({
@@ -1558,63 +2515,331 @@ class DecksScreen extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: const EdgeInsets.all(20),
-      itemCount: decks.length,
-      itemBuilder: (context, index) {
-        final deck = decks[index];
+  State<DecksScreen> createState() => _DecksScreenState();
+}
 
+class _DecksScreenState extends State<DecksScreen> {
+  final UserDeckService service = UserDeckService();
 
-        return Card(
-          color: Colors.white,
-          margin: const EdgeInsets.only(bottom: 12),
-          child: ListTile(
-            contentPadding: const EdgeInsets.all(16),
-            leading: CircleAvatar(
-              backgroundColor: const Color(0xFFFFE8D0),
-              child: Icon(
-                deck.icon,
-                color: const Color(0xFFE99A56),
+  List<UserDeck> userDecks = [];
+  List<SavedDeckWord> savedWords = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    loadData();
+  }
+
+  Future<void> loadData() async {
+    final decks = await service.loadDecks();
+    final words = await service.loadWords();
+
+    if (!mounted) return;
+
+    setState(() {
+      userDecks = decks;
+      savedWords = words;
+      isLoading = false;
+    });
+  }
+
+  Future<void> createDeck() async {
+    final nameController = TextEditingController();
+    final descriptionController = TextEditingController();
+
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Новая колода'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: nameController,
+              decoration: const InputDecoration(
+                labelText: 'Название колоды',
               ),
             ),
-            title: Text(
-              deck.name,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF694832),
+            const SizedBox(height: 12),
+            TextField(
+              controller: descriptionController,
+              decoration: const InputDecoration(
+                labelText: 'Описание',
               ),
+              maxLines: 2,
             ),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                '${deck.description}\n${deck.wordCount} слов',
-              ),
-            ),
-            isThreeLine: true,
-            trailing: const Icon(
-              Icons.chevron_right_rounded,
-              color: Color(0xFF806D5D),
-            ),
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => DeckDetailScreen(
-                    deck: deck,
-                    onStartStudy: onStartStudy,
-                  ),
-                ),
-              );
-            },
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Отмена'),
           ),
-        );
-      },
+          ElevatedButton(
+            onPressed: () {
+              if (nameController.text.trim().isEmpty) return;
+              Navigator.pop(dialogContext, true);
+            },
+            child: const Text('Создать'),
+          ),
+        ],
+      ),
+    );
+
+    if (result == true && nameController.text.trim().isNotEmpty) {
+      await service.createDeck(
+        name: nameController.text,
+        description: descriptionController.text,
+      );
+      await loadData();
+    }
+
+    nameController.dispose();
+    descriptionController.dispose();
+  }
+
+  Future<void> editDeck(UserDeck deck) async {
+    final nameController = TextEditingController(text: deck.name);
+    final descriptionController =
+    TextEditingController(text: deck.description);
+
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Редактировать колоду'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: nameController,
+              decoration: const InputDecoration(
+                labelText: 'Название',
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: descriptionController,
+              decoration: const InputDecoration(
+                labelText: 'Описание',
+              ),
+              maxLines: 2,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Отмена'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (nameController.text.trim().isEmpty) return;
+              Navigator.pop(dialogContext, true);
+            },
+            child: const Text('Сохранить'),
+          ),
+        ],
+      ),
+    );
+
+    if (result == true && nameController.text.trim().isNotEmpty) {
+      await service.updateDeck(
+        deck.copyWith(
+          name: nameController.text.trim(),
+          description: descriptionController.text.trim(),
+        ),
+      );
+      await loadData();
+    }
+
+    nameController.dispose();
+    descriptionController.dispose();
+  }
+
+  Future<void> deleteDeck(UserDeck deck) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Удалить колоду?'),
+        content: Text(
+          'Колода «${deck.name}» и все добавленные в неё слова будут удалены.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Отмена'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Удалить'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      await service.deleteDeck(deck.id);
+      await loadData();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: createDeck,
+            icon: const Icon(Icons.add_rounded),
+            label: const Text('Создать колоду'),
+          ),
+        ),
+        const SizedBox(height: 20),
+
+        const Text(
+          'Мои колоды',
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF694832),
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        if (userDecks.isEmpty)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Text('Пока нет собственных колод.'),
+          ),
+
+        ...userDecks.map((deck) {
+          final count = savedWords
+              .where((word) => word.deckId == deck.id)
+              .length;
+
+          return Card(
+            color: Colors.white,
+            margin: const EdgeInsets.only(bottom: 10),
+            child: ListTile(
+              leading: const CircleAvatar(
+                backgroundColor: Color(0xFFFFE8D0),
+                child: Icon(
+                  Icons.folder_rounded,
+                  color: Color(0xFFE99A56),
+                ),
+              ),
+              title: Text(
+                deck.name,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF694832),
+                ),
+              ),
+              subtitle: Text(
+                '${deck.description}\n$count слов',
+              ),
+              isThreeLine: true,
+              onTap: () async {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => UserDeckDetailScreen(
+                      deck: deck,
+                      onStartStudy: widget.onStartStudy,
+                    ),
+                  ),
+                );
+                await loadData();
+              },
+              trailing: PopupMenuButton<String>(
+                onSelected: (value) {
+                  if (value == 'edit') editDeck(deck);
+                  if (value == 'delete') deleteDeck(deck);
+                },
+                itemBuilder: (_) => const [
+                  PopupMenuItem(
+                    value: 'edit',
+                    child: Text('Редактировать'),
+                  ),
+                  PopupMenuItem(
+                    value: 'delete',
+                    child: Text('Удалить'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }),
+
+        const SizedBox(height: 24),
+        const Text(
+          'Готовые колоды',
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF694832),
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        ...decks.map((deck) {
+          final extraCount = savedWords
+              .where((word) =>
+          word.deckId == 'builtin:${deck.name}')
+              .length;
+
+          return Card(
+            color: Colors.white,
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(16),
+              leading: CircleAvatar(
+                backgroundColor: const Color(0xFFFFE8D0),
+                child: Icon(
+                  deck.icon,
+                  color: const Color(0xFFE99A56),
+                ),
+              ),
+              title: Text(
+                deck.name,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF694832),
+                ),
+              ),
+              subtitle: Text(
+                '${deck.description}\n${deck.wordCount + extraCount} слов',
+              ),
+              isThreeLine: true,
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () async {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => DeckDetailScreen(
+                      deck: deck,
+                      onStartStudy: widget.onStartStudy,
+                    ),
+                  ),
+                );
+                await loadData();
+              },
+            ),
+          );
+        }),
+      ],
     );
   }
 }
 
-class DeckDetailScreen extends StatelessWidget {
+class DeckDetailScreen extends StatefulWidget {
   final Deck deck;
   final void Function(List<Word>) onStartStudy;
 
@@ -1625,36 +2850,107 @@ class DeckDetailScreen extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final deckWords = words
-        .where((word) => deck.sampleWords.contains(word.english))
+  State<DeckDetailScreen> createState() => _DeckDetailScreenState();
+}
+
+class _DeckDetailScreenState extends State<DeckDetailScreen> {
+  final UserDeckService service = UserDeckService();
+  List<SavedDeckWord> savedWords = [];
+  bool isLoading = true;
+
+  String get deckId => 'builtin:${widget.deck.name}';
+
+  @override
+  void initState() {
+    super.initState();
+    loadWords();
+  }
+
+  Future<void> loadWords() async {
+    final result = await service.loadWordsForDeck(deckId);
+
+    if (!mounted) return;
+
+    setState(() {
+      savedWords = result;
+      isLoading = false;
+    });
+  }
+
+
+  List<Word> get deckWords {
+    final builtInWords = words
+        .where((word) => widget.deck.sampleWords.contains(word.english))
         .toList();
+
+    final customWords = savedWords.map((item) {
+      return Word(
+        english: item.english,
+        transcription: item.transcription,
+        translation: item.translation,
+        example: item.example,
+        exampleTranslation: item.exampleTranslation,
+        imagePath: item.imagePath,
+      );
+    }).toList();
+
+    final result = [...builtInWords];
+
+    for (final customWord in customWords) {
+      if (!result.any(
+            (word) =>
+        word.english.toLowerCase() ==
+            customWord.english.toLowerCase(),
+      )) {
+        result.add(customWord);
+      }
+    }
+
+    return result;
+  }
+
+
+  Future<void> removeWord(String english) async {
+    await service.removeWordFromDeck(
+      deckId: deckId,
+      english: english,
+    );
+    await loadWords();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final studyWords = deckWords;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(deck.name),
+        title: Text(widget.deck.name),
         backgroundColor: const Color(0xFFFFF9F2),
         foregroundColor: const Color(0xFF694832),
       ),
       backgroundColor: const Color(0xFFFFF9F2),
-      body: Padding(
+      body: isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 20),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {
+                onPressed: studyWords.isEmpty
+                    ? null
+                    : () {
                   Navigator.pop(context);
-                  onStartStudy(deckWords);
+                  widget.onStartStudy(studyWords);
                 },
                 child: const Text('Начать обучение'),
               ),
             ),
             const SizedBox(height: 20),
             Text(
-              deck.description,
+              widget.deck.description,
               style: const TextStyle(
                 fontSize: 18,
                 color: Color(0xFF806D5D),
@@ -1662,7 +2958,7 @@ class DeckDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              'Примеры слов: ${deck.sampleWords.length}',
+              'Слова: ${studyWords.length}',
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -1672,23 +2968,51 @@ class DeckDetailScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Expanded(
               child: ListView.builder(
-                itemCount: deckWords.length,
+                itemCount: studyWords.length,
                 itemBuilder: (context, index) {
-                  final word = deckWords[index];
+                  final word = studyWords[index];
+                  final isCustom = savedWords.any(
+                        (item) =>
+                    item.english.toLowerCase() ==
+                        word.english.toLowerCase(),
+                  );
 
                   return Card(
                     color: Colors.white,
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
-                      leading: const Icon(
+
+                      leading: word.imagePath != null &&
+                          File(word.imagePath!).existsSync()
+                          ? ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.file(
+                          File(word.imagePath!),
+                          width: 52,
+                          height: 52,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                          : const Icon(
                         Icons.menu_book_rounded,
                         color: Color(0xFFE99A56),
                       ),
+
                       title: Text(word.english),
                       subtitle: Text(
                         '${word.transcription}\n${word.translation}',
                       ),
                       isThreeLine: true,
+                      trailing: isCustom
+                          ? IconButton(
+                        icon: const Icon(
+                          Icons.delete_outline,
+                          color: Colors.redAccent,
+                        ),
+                        onPressed: () =>
+                            removeWord(word.english),
+                      )
+                          : null,
                     ),
                   );
                 },
@@ -1700,3 +3024,167 @@ class DeckDetailScreen extends StatelessWidget {
     );
   }
 }
+
+class UserDeckDetailScreen extends StatefulWidget {
+  final UserDeck deck;
+  final void Function(List<Word>) onStartStudy;
+
+  const UserDeckDetailScreen({
+    super.key,
+    required this.deck,
+    required this.onStartStudy,
+  });
+
+  @override
+  State<UserDeckDetailScreen> createState() =>
+      _UserDeckDetailScreenState();
+}
+
+class _UserDeckDetailScreenState extends State<UserDeckDetailScreen> {
+  final UserDeckService service = UserDeckService();
+  List<SavedDeckWord> savedWords = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    loadWords();
+  }
+
+  Future<void> loadWords() async {
+    final result = await service.loadWordsForDeck(widget.deck.id);
+
+    if (!mounted) return;
+
+    setState(() {
+      savedWords = result;
+      isLoading = false;
+    });
+  }
+
+  Future<void> removeWord(String english) async {
+    await service.removeWordFromDeck(
+      deckId: widget.deck.id,
+      english: english,
+    );
+    await loadWords();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final studyWords = savedWords.map((item) {
+      return Word(
+        english: item.english,
+        transcription: item.transcription,
+        translation: item.translation,
+        example: item.example,
+        exampleTranslation: item.exampleTranslation,
+        imagePath: item.imagePath,
+      );
+    }).toList();
+
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.deck.name),
+        backgroundColor: const Color(0xFFFFF9F2),
+        foregroundColor: const Color(0xFF694832),
+      ),
+      backgroundColor: const Color(0xFFFFF9F2),
+      body: isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: studyWords.isEmpty
+                    ? null
+                    : () {
+                  Navigator.pop(context);
+                  widget.onStartStudy(studyWords);
+                },
+                child: const Text('Начать обучение'),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              widget.deck.description,
+              style: const TextStyle(
+                fontSize: 18,
+                color: Color(0xFF806D5D),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'Слова: ${studyWords.length}',
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF694832),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: studyWords.isEmpty
+                  ? const Center(
+                child: Text(
+                  'В этой колоде пока нет слов.\nДобавь слова из онлайн-словаря.',
+                  textAlign: TextAlign.center,
+                ),
+              )
+                  : ListView.builder(
+                itemCount: studyWords.length,
+                itemBuilder: (context, index) {
+                  final word = studyWords[index];
+
+                  return Card(
+                    color: Colors.white,
+                    child: ListTile(
+
+                      leading: word.imagePath != null &&
+                          File(word.imagePath!).existsSync()
+                          ? ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.file(
+                          File(word.imagePath!),
+                          width: 52,
+                          height: 52,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                          : const Icon(
+                        Icons.menu_book_rounded,
+                        color: Color(0xFFE99A56),
+                      ),
+
+                      title: Text(word.english),
+                      subtitle: Text(
+                        '${word.transcription}\n${word.translation}',
+                      ),
+                      isThreeLine: true,
+                      trailing: IconButton(
+                        icon: const Icon(
+                          Icons.delete_outline,
+                          color: Colors.redAccent,
+                        ),
+                        onPressed: () =>
+                            removeWord(word.english),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/word_progress.dart';
-import 'package:flutter/foundation.dart';
 
 class ProgressService {
   static const String _storageKey = 'word_progress';
